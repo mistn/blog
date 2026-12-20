@@ -1,6 +1,6 @@
 {
   "username": "miuchanya",
-  "updatedAt": "2026-12-06T23:40:06.793Z",
+  "updatedAt": "2026-12-20T20:48:58.201Z",
   "items": [
     {
       "title": "ヤニねこ",
@@ -8,6 +8,13 @@
       "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207141-h5q5KJPd6vaX.jpg",
       "year": 2026,
       "url": "https://anilist.co/anime/207141"
+    },
+    {
+      "title": "よわよわ先生",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185211-ewfgT5Cn99k0.jpg",
+      "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185211-ewfgT5Cn99k0.jpg",
+      "year": 2026,
+      "url": "https://anilist.co/anime/185211"
     },
     {
       "title": "超かぐや姫！",
@@ -654,6 +661,13 @@
       "url": "https://anilist.co/anime/20646"
     },
     {
+      "title": "俺の脳内選択肢が、学園ラブコメを全力で邪魔している OVA",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/20479.jpg",
+      "coverSmall": null,
+      "year": 2014,
+      "url": "https://anilist.co/anime/20479"
+    },
+    {
       "title": "私がモテないのはどう考えてもお前らが悪い! 未放送第13話",
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20453-qLyo3mXA5t4V.jpg",
       "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20453-qLyo3mXA5t4V.jpg",
@@ -729,6 +743,13 @@
       "coverSmall": null,
       "year": 2013,
       "url": "https://anilist.co/anime/15807"
+    },
+    {
+      "title": "俺の脳内選択肢が、学園ラブコメを全力で邪魔している",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19221-gYYDXIVzas7u.jpg",
+      "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx19221-gYYDXIVzas7u.jpg",
+      "year": 2013,
+      "url": "https://anilist.co/anime/19221"
     },
     {
       "title": "言の葉の庭",
@@ -897,6 +918,27 @@
       "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9756-QnUGwlwwnsuN.jpg",
       "year": 2011,
       "url": "https://anilist.co/anime/9756"
+    },
+    {
+      "title": "こわれかけのオルゴール",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/10122.jpg",
+      "coverSmall": null,
+      "year": 2010,
+      "url": "https://anilist.co/anime/10122"
+    },
+    {
+      "title": "こわれかけのオルゴール",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/10918.jpg",
+      "coverSmall": null,
+      "year": 2010,
+      "url": "https://anilist.co/anime/10918"
+    },
+    {
+      "title": "こわれかけのオルゴール",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9213-yLy1YJN97JaJ.jpg",
+      "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9213-yLy1YJN97JaJ.jpg",
+      "year": 2010,
+      "url": "https://anilist.co/anime/9213"
     },
     {
       "title": "そらのおとしもの",
