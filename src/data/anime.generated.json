@@ -1,6 +1,6 @@
 {
   "username": "miuchanya",
-  "updatedAt": "2026-12-20T20:48:58.201Z",
+  "updatedAt": "2026-12-27T21:36:51.843Z",
   "items": [
     {
       "title": "ヤニねこ",
@@ -15,6 +15,13 @@
       "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185211-ewfgT5Cn99k0.jpg",
       "year": 2026,
       "url": "https://anilist.co/anime/185211"
+    },
+    {
+      "title": "生徒会にも穴はある！",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx191656-xFHtxM8SUTdU.png",
+      "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191656-xFHtxM8SUTdU.png",
+      "year": 2026,
+      "url": "https://anilist.co/anime/191656"
     },
     {
       "title": "超かぐや姫！",
@@ -883,6 +890,13 @@
       "coverSmall": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9760-Ur2uU0HuF1Iz.jpg",
       "year": 2011,
       "url": "https://anilist.co/anime/9760"
+    },
+    {
+      "title": "生徒会役員共 OVA",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/10119.jpg",
+      "coverSmall": null,
+      "year": 2011,
+      "url": "https://anilist.co/anime/10119"
     },
     {
       "title": "日常",
