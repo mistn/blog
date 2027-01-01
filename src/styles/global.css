@@ -8,7 +8,8 @@
   src: url("/fonts/caveat-600-wordmark.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
-  font-display: swap;
+  /* 不要先用回退字体画 wordmark，否则字面大小会跳一下。 */
+  font-display: block;
 }
 
 html[data-theme="light"] {
