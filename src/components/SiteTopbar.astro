@@ -3,6 +3,7 @@ import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import HomeTabs from "@/components/HomeTabs.astro";
+import Wordmark from "@/assets/wordmark-miuarc.svg";
 import { getNavItems } from "@/constants";
 import { SITE } from "@/config";
 import { getLocaleFromPath, localizePath, normalizePath, ui } from "@/i18n";
@@ -10,7 +11,7 @@ import { getLocaleFromPath, localizePath, normalizePath, ui } from "@/i18n";
 const locale = getLocaleFromPath(Astro.url.pathname);
 const copy = ui[locale];
 
-const [brandName, ...brandDomainParts] = SITE.brand.split(".");
+const [, ...brandDomainParts] = SITE.brand.split(".");
 const brandSuffix =
   brandDomainParts.length > 0 ? `.${brandDomainParts.join(".")}` : "";
 
@@ -29,7 +30,7 @@ const navItems = getNavItems();
         class="flex min-w-0 shrink items-baseline gap-0.5"
         aria-label={SITE.brand}
       >
-        <span class="site-wordmark">{brandName}</span>
+        <Wordmark class="site-wordmark" aria-hidden="true" />
         {brandSuffix && <span class="site-wordmark-suffix">{brandSuffix}</span>}
       </a>
 
@@ -291,11 +292,10 @@ const navItems = getNavItems();
   }
 
   .site-wordmark {
-    font-family: var(--font-wordmark);
-    font-size: 2rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.01em;
+    display: block;
+    width: auto;
+    height: 1.11rem;
+    flex-shrink: 0;
     color: var(--foreground);
   }
 

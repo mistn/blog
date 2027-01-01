@@ -15,3 +15,6 @@
 
 # CF Pages headers 无扩展名，prettier 无法解析
 public/_headers
+
+# SVG 资源（图标 / wordmark），Prettier 没有对应 parser
+*.svg
