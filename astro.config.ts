@@ -3,7 +3,6 @@ import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
-import react from "@astrojs/react";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkToc from "remark-toc";
@@ -43,7 +42,6 @@ export default defineConfig({
       filter: page => SITE.showArchives || !page.endsWith("/archives"),
     }),
     mdx(),
-    react(),
   ],
   vite: {
     envPrefix: ["PUBLIC_", "VITE_"],
@@ -55,18 +53,8 @@ export default defineConfig({
         ignored: ["**/.workbuddy-ai/**", "**/dist/**"],
       },
     },
-    resolve: {
-      // 强制所有模块使用同一个 React 实例，解决 React 内部实例冲突
-      dedupe: ["react", "react-dom"],
-    },
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: [
-        "react",
-        "react-dom",
-        "react/jsx-runtime",
-        "react/jsx-dev-runtime",
-      ],
       exclude: ["@resvg/resvg-js"],
     },
   },

@@ -1,4 +1,32 @@
 const fontCache = new Map<string, ArrayBuffer>();
+const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+/**
+ * Google Fonts 偶尔会直接断开 TLS 连接。OG 图是构建期生成的，
+ * 一次瞬时失败就会让整个 build 失败；这里对每个请求做几次短重试。
+ */
+async function fetchWithRetry(
+  input: string,
+  init?: RequestInit,
+  attempts = 3
+): Promise<Response> {
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      const response = await fetch(input, init);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      }
+      return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt < attempts - 1) await wait(500 * (attempt + 1));
+    }
+  }
+
+  throw lastError;
+}
 
 async function loadGoogleFont(
   font: string,
@@ -11,7 +39,7 @@ async function loadGoogleFont(
   const API = `https://fonts.googleapis.com/css2?family=${font}:wght@${weight}&text=${encodeURIComponent(text)}`;
 
   const css = await (
-    await fetch(API, {
+    await fetchWithRetry(API, {
       headers: {
         "User-Agent":
           "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1",
@@ -25,12 +53,7 @@ async function loadGoogleFont(
 
   if (!resource) throw new Error("Failed to download dynamic font");
 
-  const res = await fetch(resource[1]);
-
-  if (!res.ok) {
-    throw new Error("Failed to download dynamic font. Status: " + res.status);
-  }
-
+  const res = await fetchWithRetry(resource[1]);
   const data = await res.arrayBuffer();
   fontCache.set(cacheKey, data);
   return data;

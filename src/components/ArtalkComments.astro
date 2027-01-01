@@ -40,7 +40,7 @@ const heading = title ?? copy.actions.comments;
 
 <style>
   .artalk {
-    --at-color-primary: var(--accent);
+    --at-color-primary: var(--foreground);
   }
 </style>
 
@@ -75,6 +75,17 @@ const heading = title ?? copy.actions.comments;
     }
 
     let current = null;
+
+    function syncTheme() {
+      const isDark = isDarkTheme();
+      if (current?.setDarkMode) current.setDarkMode(isDark);
+
+      // setDarkMode 内部会维护 class；这里再兜底直接同步一次，
+      // 避免主题切换和 Artalk 挂载之间的时序问题。
+      document
+        .querySelectorAll(".artalk, .atk-layer-wrap")
+        .forEach(el => el.classList.toggle("atk-dark-mode", isDark));
+    }
 
     function readConfig() {
       const root = document.querySelector("[data-artalk-root]");
@@ -134,6 +145,7 @@ const heading = title ?? copy.actions.comments;
           preferRemoteConf: false,
           sendBtn: TEXT.sendBtn,
         });
+        syncTheme();
         rewriteGuestbookWords();
         new MutationObserver(rewriteGuestbookWords).observe(el, {
           childList: true,
@@ -150,8 +162,12 @@ const heading = title ?? copy.actions.comments;
     mount();
 
     document.addEventListener("astro:after-swap", mount);
-    document.addEventListener("theme-change", () => {
-      if (current?.setDarkMode) current.setDarkMode(isDarkTheme());
+    document.addEventListener("theme-change", syncTheme);
+
+    // 兜底：即使某个入口只改了 data-theme 没派发 theme-change，也能同步。
+    new MutationObserver(syncTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
     });
   })();
 </script>

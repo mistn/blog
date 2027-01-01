@@ -23,6 +23,21 @@ function getPreferTheme(): string {
 
 // Use existing theme value from inline script if available, otherwise detect
 let themeValue = window.theme?.themeValue ?? getPreferTheme();
+let themeSwitchTimer: number | undefined;
+
+/**
+ * 切主题时临时关闭颜色过渡。否则带 transition 的按钮/标签/输入框
+ * 会各自用 0.15–0.3s 慢慢变色，看起来比页面慢半拍。
+ * 主题图标自身的形变保留。
+ */
+function beginThemeSwitch(): void {
+  const root = document.documentElement;
+  root.classList.add("theme-switching");
+  if (themeSwitchTimer) window.clearTimeout(themeSwitchTimer);
+  themeSwitchTimer = window.setTimeout(() => {
+    root.classList.remove("theme-switching");
+  }, 260);
+}
 
 function setPreference(): void {
   localStorage.setItem(THEME, themeValue);
@@ -30,6 +45,7 @@ function setPreference(): void {
 }
 
 function applyThemePreference(nextTheme: string): void {
+  beginThemeSwitch();
   themeValue = nextTheme;
   window.theme?.setTheme(themeValue);
   setPreference();
@@ -153,6 +169,7 @@ window
   .addEventListener("change", ({ matches: isDark }) => {
     if (localStorage.getItem(THEME)) return;
 
+    beginThemeSwitch();
     themeValue = isDark ? DARK : LIGHT;
     window.theme?.setTheme(themeValue);
     reflectPreference();

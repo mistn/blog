@@ -1,13 +1,14 @@
 export const SITE = {
   website: "https://miuarc.com/",
   author: "miuarc",
+  brand: "miuarc.com",
   startYear: 2025,
   profile: "",
   desc: "记录文章、笔记、实验和暂时不想丢掉的内容。",
   title: "miuarc",
-  ogImage: "favicon.png?v=20260812",
+  ogImage: "og.png",
   lightAndDarkMode: true,
-  postPerIndex: 4,
+  postPerIndex: 8,
   postPerPage: 4,
   scheduledPostMarginMs: 15 * 60 * 1000, // 15 minutes
   showArchives: true,

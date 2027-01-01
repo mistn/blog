@@ -4,9 +4,9 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
-    font-size: 1.12rem;
-    line-height: 1.9;
-    font-weight: 500;
+    font-size: 1.125rem;
+    line-height: 1.86;
+    font-weight: 400;
     font-synthesis: none;
     font-family: var(--font-ui-sans);
     font-kerning: normal;
@@ -72,7 +72,7 @@
     }
 
     a {
-      @apply wrap-break-word text-accent underline decoration-accent/55 decoration-1 underline-offset-4 transition-colors hover:text-foreground/75 focus-visible:no-underline;
+      @apply wrap-break-word text-foreground underline decoration-foreground/30 decoration-1 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:no-underline;
     }
 
     ul {
@@ -80,7 +80,7 @@
     }
 
     li {
-      @apply marker:text-accent;
+      @apply marker:text-foreground/45;
     }
 
     hr {
@@ -130,7 +130,7 @@
     }
 
     blockquote {
-      @apply border-s-accent/60 wrap-break-word text-foreground/88 opacity-100;
+      @apply border-s-foreground/20 wrap-break-word text-foreground/88 opacity-100;
       font-style: normal;
       quotes: none;
     }
@@ -154,11 +154,11 @@
     }
 
     summary {
-      @apply select-none focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent focus-visible:outline-dashed;
+      @apply select-none focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground/60 focus-visible:outline-dashed;
     }
 
     pre {
-      @apply focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-dashed;
+      @apply focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-foreground/60 focus-visible:outline-dashed;
       line-height: 1.6;
       background: var(--muted);
     }

@@ -101,23 +101,23 @@ const updatedLabel = data.updatedAt
 
   <main
     id="main-content"
-    class="mx-auto w-full max-w-4xl px-4 pt-8 pb-10 sm:px-6 md:pt-12 md:pb-14"
+    class="mx-auto w-full max-w-3xl px-4 pt-8 pb-10 sm:px-6 md:pt-12 md:pb-14"
     data-pagefind-body
   >
     <PageHeader title={copy.pages.animeTitle}>
       <dl class="flex flex-wrap gap-x-6 gap-y-0.5">
         <div class="flex items-center gap-1.5">
-          <dt class="text-foreground/45">{copy.anime.total}</dt>
+          <dt class="text-foreground/60">{copy.anime.total}</dt>
           <dd>{total} {copy.anime.countUnit}</dd>
         </div>
         <div class="flex items-center gap-1.5">
-          <dt class="text-foreground/45">{copy.anime.dataFrom}</dt>
+          <dt class="text-foreground/60">{copy.anime.dataFrom}</dt>
           <dd>
             <a
               href={sourceHref}
               target="_blank"
               rel="noreferrer"
-              class="text-accent underline decoration-accent/35 underline-offset-4"
+              class="text-foreground/70 underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/40"
             >
               AniList{data.username ? ` / ${data.username}` : ""}
             </a>
@@ -126,7 +126,7 @@ const updatedLabel = data.updatedAt
         {
           updatedLabel && (
             <div class="flex items-center gap-1.5">
-              <dt class="text-foreground/45">{copy.anime.updatedAt}</dt>
+              <dt class="text-foreground/60">{copy.anime.updatedAt}</dt>
               <dd>{updatedLabel}</dd>
             </div>
           )
@@ -267,7 +267,7 @@ const updatedLabel = data.updatedAt
 
   <button
     id="anime-btt"
-    class="pointer-events-none fixed right-4 bottom-8 z-50 flex size-10 items-center justify-center rounded-full border border-gray-200 bg-white/80 text-gray-600 opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 sm:right-8 dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-300"
+    class="pointer-events-none fixed right-4 bottom-8 z-50 flex size-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground/60 opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 sm:right-8"
     aria-label={copy.anime.backToTop}
   >
     <svg

@@ -53,7 +53,7 @@ const closeLabel = copy.actions.tocClose;
             data-toc-close
             aria-label={closeLabel}
             title={closeLabel}
-            class="flex items-center justify-center p-2 text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+            class="flex items-center justify-center p-2 text-foreground/60 transition-colors hover:text-foreground"
           >
             <IconX class="size-4" />
           </button>
@@ -71,7 +71,7 @@ const closeLabel = copy.actions.tocClose;
                   href={`#${heading.slug}`}
                   data-toc-link={heading.slug}
                   class:list={[
-                    "block rounded px-2 py-2 text-sm leading-6 text-foreground/70 transition hover:bg-muted/70 hover:text-accent sm:py-1.5",
+                    "block rounded px-2 py-2 text-sm leading-6 text-foreground/70 transition hover:bg-muted/70 hover:text-foreground sm:py-1.5",
                     {
                       "ms-3": heading.depth === 3,
                       "ms-6 text-xs": heading.depth === 4,
@@ -94,7 +94,7 @@ const closeLabel = copy.actions.tocClose;
           aria-controls="toc-drawer"
           aria-label={toggleLabel}
           title={title}
-          class="flex size-11 items-center justify-center rounded-full border border-gray-200 bg-white/80 shadow-lg backdrop-blur-md text-gray-700 transition hover:text-gray-900 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:text-gray-100"
+          class="flex size-11 items-center justify-center rounded-full border border-border bg-background/80 text-foreground/70 shadow-lg backdrop-blur-md transition hover:text-foreground hover:shadow-xl"
         >
           <IconListTree class="size-5 transition group-hover:scale-105" />
         </button>
@@ -170,7 +170,7 @@ const closeLabel = copy.actions.tocClose;
       for (const link of links) {
         const isActive = link.getAttribute("data-toc-link") === nextActiveId;
         link.classList.toggle("bg-muted", isActive);
-        link.classList.toggle("text-accent", isActive);
+        link.classList.toggle("toc-active", isActive);
         link.classList.toggle("font-medium", isActive);
         if (isActive) activeLink = link;
       }
@@ -224,3 +224,9 @@ const closeLabel = copy.actions.tocClose;
 
   initTableOfContents();
 </script>
+
+<style>
+  .toc-active {
+    color: var(--foreground);
+  }
+</style>

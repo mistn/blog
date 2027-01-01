@@ -31,9 +31,9 @@ export const ui = {
     },
     pages: {
       postsTitle: "文章",
+      recentPosts: "最近文章",
+      allPosts: "全部文章",
       homeFullTitle: "技术笔记与个人博客",
-      loadMore: "加载更多",
-      listStatus: "已显示 {shown} / {total} 篇",
       homeDesc:
         "miuarc 的个人技术博客，分享 VPS 运维、自托管服务搭建、开发工具配置与个人工作流优化等领域的原创笔记与详细教程。",
       postsDesc:
@@ -67,6 +67,7 @@ export const ui = {
         "了解 miuarc 的个人简介、自托管服务列表（听歌记录、壁纸站、临时邮箱等）以及联系方式。",
       notFoundTitle: "页面未找到",
       notFoundCta: "返回首页",
+      notFoundBody: "您访问的页面不存在，可能已被移除或链接错误。",
       notFoundDesc:
         "您访问的页面不存在，可能已被移除或链接错误。返回 miuarc 博客首页浏览更多技术文章。",
     },

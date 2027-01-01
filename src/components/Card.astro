@@ -16,7 +16,6 @@ const {
   id,
   data,
   filePath,
-  body,
 } = Astro.props;
 
 const { title, description, ...props } = data;
@@ -37,8 +36,8 @@ const HeadingTag = isHome ? "h2" : Heading;
     class:list={[
       "card-link-press",
       isHome
-        ? "inline-block text-[1.45rem] leading-tight font-medium tracking-tight text-foreground transition group-hover:text-accent active:opacity-60"
-        : "inline-block text-[1.45rem] leading-tight font-medium text-foreground transition hover:text-accent active:opacity-60",
+        ? "inline-block text-[1.45rem] leading-tight font-medium tracking-tight text-foreground transition group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4 active:opacity-60"
+        : "inline-block text-[1.45rem] leading-tight font-medium text-foreground transition hover:underline hover:decoration-foreground/40 hover:underline-offset-4 active:opacity-60",
       isHome
         ? "decoration-dashed underline-offset-4"
         : "decoration-dashed underline-offset-4",

@@ -1,5 +1,8 @@
 ﻿---
 import { getCollection } from "astro:content";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
 import SiteTopbar from "@/components/SiteTopbar.astro";
 import Layout from "@/layouts/Layout.astro";
 import PageHeader from "@/components/PageHeader.astro";
@@ -7,6 +10,9 @@ import getPostsByGroupCondition from "@/utils/getPostsByGroupCondition";
 import { getPath } from "@/utils/getPath";
 import { SITE } from "@/config";
 import { getLocaleFromPath, localizePath, ui } from "@/i18n";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 // Redirect to 404 page if `showArchives` config is false
 if (!SITE.showArchives) {
@@ -20,12 +26,11 @@ const copy = ui[locale];
 const posts = await getCollection("blog", ({ data }) => !data.draft);
 const months = copy.months;
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const formatDay = (date: Date) =>
-  `${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const zoned = (date: Date) => dayjs(date).tz(SITE.timezone);
+const formatDay = (date: Date) => zoned(date).format("MM-DD");
 
 const byYear = Object.entries(
-  getPostsByGroupCondition(posts, post => post.data.pubDatetime.getFullYear())
+  getPostsByGroupCondition(posts, post => zoned(post.data.pubDatetime).year())
 ).sort(([yearA], [yearB]) => Number(yearB) - Number(yearA));
 ---
 
@@ -37,53 +42,39 @@ const byYear = Object.entries(
 
   <main
     id="main-content"
-    class="mx-auto w-full max-w-4xl px-5 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14"
+    class="mx-auto w-full max-w-3xl px-5 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14"
   >
     <PageHeader title={copy.pages.archivesTitle}>
-      <p class="text-sm text-foreground/55">共 {posts.length} 篇</p>
+      <p class="text-sm text-foreground/60">共 {posts.length} 篇</p>
     </PageHeader>
 
-    <div class="space-y-14">
+    <div class="space-y-12">
       {
         byYear.map(([year, yearGroup]) => (
           <section>
-            <h2 class="mb-6 flex items-baseline gap-2.5 border-b border-border pb-3">
+            <h2 class="mb-5 flex items-baseline gap-2.5 border-b border-border pb-3">
               <span class="text-2xl font-medium tracking-tight text-foreground">
                 {year}
               </span>
-              <span class="text-[13px] text-foreground/45">
+              <span class="text-[13px] text-foreground/55">
                 {yearGroup.length} 篇
               </span>
             </h2>
 
-            <div class="relative sm:pl-[4.75rem]">
-              <span
-                class="absolute top-2 bottom-2 left-[4.75rem] hidden w-px bg-foreground/15 sm:block"
-                aria-hidden="true"
-              ></span>
+            <div class="space-y-7">
               {Object.entries(
                 getPostsByGroupCondition(
                   yearGroup,
-                  post => post.data.pubDatetime.getMonth() + 1
+                  post => zoned(post.data.pubDatetime).month() + 1
                 )
               )
                 .sort(([monthA], [monthB]) => Number(monthB) - Number(monthA))
                 .map(([month, monthGroup]) => (
-                  <div class="relative pb-9 last:pb-0">
-                    <div class="mb-2 text-[13px] tracking-[0.12em] text-foreground/45 sm:hidden">
+                  <div>
+                    <h3 class="mb-1.5 text-[13px] font-medium tracking-[0.12em] text-foreground/55">
                       {months[Number(month) - 1]}
-                    </div>
-                    <span
-                      class="absolute top-1.5 -left-[4.75rem] hidden w-14 text-right text-[13px] tracking-[0.06em] text-foreground/45 sm:block"
-                      aria-hidden="true"
-                    >
-                      {months[Number(month) - 1]}
-                    </span>
-                    <span
-                      class="absolute top-[9px] -left-[3px] hidden size-1.5 rounded-full bg-foreground/30 ring-2 ring-background sm:block"
-                      aria-hidden="true"
-                    ></span>
-                    <ul class="min-w-0 pl-0 sm:pl-5">
+                    </h3>
+                    <ul class="min-w-0">
                       {monthGroup
                         .sort(
                           (a, b) =>
@@ -100,10 +91,10 @@ const byYear = Object.entries(
                               data-post-link
                               class="group flex items-baseline justify-between gap-4 py-2"
                             >
-                              <span class="min-w-0 truncate text-base text-foreground/90 transition-colors group-hover:text-accent">
+                              <span class="min-w-0 truncate text-base text-foreground/90 transition-colors group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4">
                                 {post.data.title}
                               </span>
-                              <span class="shrink-0 text-[13px] tabular-nums text-foreground/45">
+                              <span class="shrink-0 text-[13px] tabular-nums text-foreground/60">
                                 {formatDay(post.data.pubDatetime)}
                               </span>
                             </a>

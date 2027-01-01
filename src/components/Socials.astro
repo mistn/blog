@@ -8,7 +8,7 @@ import LinkButton from "./LinkButton.astro";
     SOCIALS.map(social => (
       <LinkButton
         href={social.href}
-        class="transition hover:text-accent"
+        class="-m-1.5 rounded-full p-1.5 transition hover:text-foreground"
         title={social.linkTitle}
       >
         <social.icon class="inline-block size-5 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent" />

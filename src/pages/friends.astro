@@ -45,14 +45,14 @@ const applicationText = applicationFields
 
   <main
     id="main-content"
-    class="mx-auto w-full max-w-4xl overflow-x-hidden px-4 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14"
+    class="mx-auto w-full max-w-3xl overflow-x-hidden px-4 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14"
   >
     <PageHeader title={copy.pages.friendsTitle}>
       {
         lastUpdated && (
           <dl class="flex flex-wrap gap-x-6 gap-y-0.5">
             <div class="flex items-center gap-1.5">
-              <dt class="text-foreground/45">更新于</dt>
+              <dt class="text-foreground/60">更新于</dt>
               <dd>{lastUpdated}</dd>
             </div>
           </dl>
@@ -60,7 +60,7 @@ const applicationText = applicationFields
       }
     </PageHeader>
     <section class="py-4" data-pagefind-body>
-      <div class="max-w-4xl">
+      <div class="max-w-3xl">
         <section>
           {
             friendLinks.length > 0 ? (
@@ -70,7 +70,7 @@ const applicationText = applicationFields
                     href={friend.href}
                     target="_blank"
                     rel="noreferrer"
-                    class="group flex items-center gap-3 rounded-xl border border-dashed border-gray-300 p-3.5 text-left transition-all duration-200 ease-out active:scale-[0.98] active:bg-gray-50 sm:flex-col sm:items-center sm:gap-0 sm:p-4 sm:text-center md:hover:-translate-y-1 md:hover:bg-gray-50/60 md:hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:border-gray-600 dark:active:bg-gray-800/50 dark:md:hover:bg-gray-800/30 dark:md:hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
+                    class="group flex items-center gap-3 rounded-xl border border-dashed border-border p-3.5 text-left transition-all duration-200 ease-out active:scale-[0.98] active:bg-muted/60 sm:flex-col sm:items-center sm:gap-0 sm:p-4 sm:text-center md:hover:-translate-y-1 md:hover:bg-muted/40 md:hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:md:hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
                   >
                     <img
                       src={friend.avatar ?? defaultFriendAvatar}
@@ -79,15 +79,15 @@ const applicationText = applicationFields
                       loading="lazy"
                     />
                     <div class="flex min-w-0 flex-col justify-center sm:w-full sm:items-center">
-                      <h2 class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:text-accent">
+                      <h2 class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4">
                         {friend.blog ?? friend.name}
                       </h2>
                       {friend.blog && friend.blog !== friend.name && (
-                        <p class="mt-1 text-[0.7rem] leading-tight text-foreground/40">
+                        <p class="mt-1 text-[0.7rem] leading-tight text-foreground/60">
                           {friend.name}
                         </p>
                       )}
-                      <p class="mt-1.5 line-clamp-2 text-xs leading-snug text-foreground/40">
+                      <p class="mt-1.5 line-clamp-2 text-xs leading-snug text-foreground/60">
                         {friend.description}
                       </p>
                     </div>
@@ -121,7 +121,7 @@ const applicationText = applicationFields
             <p>
               页面底部评论区按格式留言，或发邮件到 <a
                 href="mailto:miu@miuarc.com"
-                class="text-accent hover:underline">miu@miuarc.com</a
+                class="text-foreground/70 underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/40">miu@miuarc.com</a
               >。
             </p>
           </div>
@@ -133,7 +133,7 @@ const applicationText = applicationFields
         </section>
       </div>
 
-      <div class="max-w-4xl">
+      <div class="max-w-3xl">
         <ArtalkComments
           pageKey="/friends"
           pageTitle={copy.pages.friendsTitle}

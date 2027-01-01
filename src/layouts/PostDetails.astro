@@ -118,11 +118,11 @@ const nextPost =
   <main
     id="main-content"
     data-post-memory-scope="post"
-    class="app-layout pb-10 lg:max-w-4xl lg:pb-14"
+    class="app-layout pb-10 lg:pb-14"
   >
     <section>
       <div class="px-1 py-4 sm:px-2 sm:py-5">
-        <div class="mx-auto max-w-4xl">
+        <div class="mx-auto max-w-3xl">
           <div>
             <BackButton inline {locale} />
 
@@ -131,7 +131,7 @@ const nextPost =
                 data-article-enter
                 style="--article-enter-delay: 0ms;"
                 data-article-enter-type="title"
-                class="max-w-4xl text-3xl leading-tight font-semibold tracking-tight md:text-4xl"
+                class="max-w-3xl text-3xl leading-tight font-semibold tracking-tight md:text-4xl"
               >
                 {title}
               </h1>
@@ -169,7 +169,7 @@ const nextPost =
                 data-article-enter
                 style="--article-enter-delay: 54ms;"
                 data-article-enter-type="content"
-                class="app-prose mt-10 w-full max-w-4xl mx-auto"
+                class="app-prose mt-10 w-full max-w-3xl mx-auto"
               >
                 {hasTabs ? (
                   <div set:html={tabHtml} />
@@ -186,7 +186,7 @@ const nextPost =
                 {tags.map(tag => (
                   <a
                     href={localizePath(`/tags/${slugifyStr(tag)}/`, locale)}
-                    class="text-xs text-gray-400 hover:text-gray-900 dark:text-gray-500 dark:hover:text-gray-100 transition-colors"
+                    class="text-xs text-foreground/60 transition-colors hover:text-foreground"
                   >
                     {tag}
                   </a>
@@ -195,9 +195,9 @@ const nextPost =
 
               <EditPost class="sm:hidden mt-8" {hideEditPost} {post} {locale} />
 
-              <div class="mt-10 text-xs text-gray-400 dark:text-gray-500 leading-relaxed">
+              <div class="mt-10 text-xs text-foreground/60 leading-relaxed">
                 {copy.actions.licenseNote}{" "}
-                <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="hover:text-gray-600 dark:hover:text-gray-300 underline underline-offset-2 decoration-dashed">CC BY-NC-SA 4.0</a>
+                <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="underline decoration-dashed underline-offset-2 hover:text-foreground/75">CC BY-NC-SA 4.0</a>
                 {copy.actions.licenseNoteSuffix}
               </div>
 
@@ -214,7 +214,7 @@ const nextPost =
                         getPath(prevPost.id, prevPost.filePath),
                         locale
                       )}
-                      class="group flex flex-1 items-center gap-1.5 text-base text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors duration-300 no-underline"
+                      class="group flex flex-1 items-center gap-1.5 text-base text-foreground/60 no-underline transition-colors duration-300 hover:text-foreground/80"
                     >
                       <span class="inline-flex items-center">
                         <span class="w-0 group-hover:w-[0.55em] transition-all duration-300 overflow-hidden inline-flex items-center">
@@ -237,7 +237,7 @@ const nextPost =
                         getPath(nextPost.id, nextPost.filePath),
                         locale
                       )}
-                      class="group flex flex-1 items-center justify-end gap-1.5 text-base text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors duration-300 no-underline"
+                      class="group flex flex-1 items-center justify-end gap-1.5 text-base text-foreground/60 no-underline transition-colors duration-300 hover:text-foreground/80"
                     >
                       <span class="line-clamp-1">{nextPost.title}</span>
                       <span class="inline-flex items-center">
@@ -275,7 +275,7 @@ const nextPost =
       if (!style) {
         const s = document.createElement("style");
         s.id = "tabs-inline-style";
-        s.textContent = 'my-tabs{display:block;margin:1.5em 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}my-tabs .tabs-nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border);background:var(--muted)}my-tabs .tabs-label{cursor:pointer;padding:.6em 1.05em;font-size:.92rem;font-weight:500;line-height:1.4;color:color-mix(in srgb,var(--foreground) 60%,transparent);background:none;border:none;outline:none;font-family:inherit;transition:color .15s,background-color .15s}my-tabs .tabs-label:hover{color:var(--foreground);background:color-mix(in srgb,var(--background) 50%,transparent)}my-tabs .tabs-label.active{color:var(--foreground);background:var(--background);box-shadow:inset 0 -2px 0 var(--accent)}my-tab{display:none;padding:1em 1.15em}my-tab.active{display:block}my-tab>:first-child{margin-top:0}my-tab>:last-child{margin-bottom:0}my-tab .code-block-frame>.code-block-header{display:none}my-tab .code-block-frame{border-radius:0;border:none;margin:0}my-tab .code-block-frame .astro-code{border-radius:.75rem}my-tab .code-block-frame::after{display:none}';
+        s.textContent = 'my-tabs{display:block;margin:1.5em 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}my-tabs .tabs-nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border);background:var(--muted)}my-tabs .tabs-label{cursor:pointer;padding:.6em 1.05em;font-size:.92rem;font-weight:500;line-height:1.4;color:color-mix(in srgb,var(--foreground) 60%,transparent);background:none;border:none;outline:none;font-family:inherit;transition:color .15s,background-color .15s}my-tabs .tabs-label:hover{color:var(--foreground);background:color-mix(in srgb,var(--background) 50%,transparent)}my-tabs .tabs-label.active{color:var(--foreground);background:var(--background);box-shadow:inset 0 -2px 0 var(--foreground)}my-tab{display:none;padding:1em 1.15em}my-tab.active{display:block}my-tab>:first-child{margin-top:0}my-tab>:last-child{margin-bottom:0}my-tab .code-block-frame>.code-block-header{display:none}my-tab .code-block-frame{border-radius:0;border:none;margin:0}my-tab .code-block-frame .astro-code{border-radius:.75rem}my-tab .code-block-frame::after{display:none}';
         document.head.appendChild(s);
       }
 
@@ -375,9 +375,9 @@ import PhotoSwipeLightbox from "photoswipe/lightbox";
 import "photoswipe/dist/photoswipe.css";
 
 function initPhotoSwipe() {
-  if ((window as any).__pswpLightbox) {
-    (window as any).__pswpLightbox.destroy();
-    (window as any).__pswpLightbox = null;
+  if (window.__pswpLightbox) {
+    window.__pswpLightbox.destroy();
+    window.__pswpLightbox = null;
   }
 
   const article = document.getElementById("article");
@@ -391,8 +391,8 @@ function initPhotoSwipe() {
     pswpModule: () => import("photoswipe"),
   });
 
-  lightbox.addFilter("itemData", (itemData, index) => {
-    const img = (itemData as any).element as HTMLImageElement;
+  lightbox.addFilter("itemData", (itemData, _index) => {
+    const img = itemData.element as HTMLImageElement | undefined;
     if (img) {
       itemData.src = img.currentSrc || img.src;
       itemData.width = img.naturalWidth || 0;
@@ -403,7 +403,7 @@ function initPhotoSwipe() {
   });
 
   lightbox.init();
-  (window as any).__pswpLightbox = lightbox;
+  window.__pswpLightbox = lightbox;
 }
 
 document.addEventListener("astro:page-load", initPhotoSwipe);

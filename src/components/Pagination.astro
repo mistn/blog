@@ -51,9 +51,8 @@ const pages = getPages();
 const linkClass =
   "page-num inline-flex items-center justify-center h-8 min-w-[2rem] px-1 text-sm text-foreground/55 no-underline transition-colors hover:text-foreground";
 const activeClass = "text-foreground";
-const disabledClass = "text-foreground/20 pointer-events-none";
 const navBtnClass =
-  "page-num inline-flex items-center justify-center h-8 w-8 text-lg text-foreground/45 transition-colors hover:text-foreground";
+  "page-num inline-flex items-center justify-center h-8 w-8 text-lg text-foreground/60 transition-colors hover:text-foreground";
 const navDisabledClass = "text-foreground/20";
 ---
 
@@ -78,7 +77,7 @@ const navDisabledClass = "text-foreground/20";
 
       {pages.map(p =>
         p === "..." ? (
-          <span class="inline-flex h-8 min-w-[2rem] items-center justify-center text-sm text-foreground/30">
+          <span class="inline-flex h-8 min-w-[2rem] items-center justify-center text-sm text-foreground/60">
             ⋯
           </span>
         ) : p === currentPage ? (

@@ -1,6 +1,6 @@
 ---
-import DinoGame from "@/components/DinoGame.astro";
 import Layout from "@/layouts/Layout.astro";
+import SiteTopbar from "@/components/SiteTopbar.astro";
 import { SITE } from "@/config";
 import { getLocaleFromPath, localizePath, ui } from "@/i18n";
 
@@ -8,29 +8,32 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 const copy = ui[locale];
 ---
 
-<Layout title={`404 ${copy.pages.notFoundTitle} | ${SITE.title}`} description={copy.pages.notFoundDesc}>
+<Layout
+  title={`404 ${copy.pages.notFoundTitle} | ${SITE.title}`}
+  description={copy.pages.notFoundDesc}
+>
+  <SiteTopbar />
   <main
     id="main-content"
-    class="app-layout min-h-[80vh] flex flex-col items-center justify-center"
+    class="app-layout flex min-h-[70vh] flex-col items-center justify-center pb-16 text-center"
   >
-    <div class="flex flex-col items-center text-center">
-      <DinoGame />
-      <p class="text-6xl sm:text-7xl font-black leading-none text-accent select-none mt-2">
-        404
-      </p>
-      <p class="mt-3 text-lg font-medium text-foreground/80">
-        {copy.pages.notFoundTitle}
-      </p>
-      <p class="mt-1.5 max-w-sm text-sm text-foreground/40 leading-relaxed">
-        {copy.pages.notFoundDesc}
-      </p>
-      <a
-        href={localizePath("/", locale)}
-        class="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-accent px-5 py-2 text-sm font-medium text-white transition hover:opacity-85"
-      >
-        {copy.pages.notFoundCta}
-      </a>
-    </div>
+    <p
+      aria-hidden="true"
+      class="text-6xl font-light tracking-[0.04em] text-foreground/25 tabular-nums select-none sm:text-7xl"
+    >
+      404
+    </p>
+    <h1 class="mt-4 text-2xl font-semibold tracking-tight">
+      {copy.pages.notFoundTitle}
+    </h1>
+    <p class="mt-2 max-w-md text-base leading-relaxed text-foreground/60">
+      {copy.pages.notFoundBody}
+    </p>
+    <a
+      href={localizePath("/", locale)}
+      class="mt-8 inline-flex h-10 items-center justify-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:border-foreground/40 focus-visible:text-foreground"
+    >
+      {copy.pages.notFoundCta}
+    </a>
   </main>
-
 </Layout>

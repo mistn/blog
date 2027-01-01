@@ -37,3 +37,6 @@ keystatic-local/
 
 # 本地工具缓存 / 调试产物（截图、浏览器 profile 等）
 .workbuddy-ai/
+
+# 本地预览截图
+docs/preview/

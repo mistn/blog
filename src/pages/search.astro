@@ -41,11 +41,11 @@ const tags = getUniqueTags(posts);
             {copy.pages.tagsTitle}
           </h2>
           <span
-            class="text-[0.7rem] font-medium tracking-[0.18em] text-foreground/34 uppercase"
+            class="text-[0.7rem] font-medium tracking-[0.18em] text-foreground/60 uppercase"
             >Tags</span
           >
         </div>
-        <span class="text-xs text-foreground/45 tabular-nums"
+        <span class="text-xs text-foreground/60 tabular-nums"
           >共 {tags.length} 个</span
         >
       </div>
@@ -272,7 +272,7 @@ const tags = getUniqueTags(posts);
     --pagefind-ui-text: var(--foreground);
     --pagefind-ui-background: transparent;
     --pagefind-ui-border: transparent;
-    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-primary: var(--foreground);
     --pagefind-ui-tag: var(--background);
     --pagefind-ui-border-radius: 6px;
     --pagefind-ui-border-width: 0px;
@@ -300,15 +300,14 @@ const tags = getUniqueTags(posts);
       color: var(--foreground);
       box-sizing: border-box;
       flex-shrink: 0;
-      transition:
-        border-color 0.18s ease,
-        background-color 0.18s ease;
+      /* 不做颜色过渡：切主题时它会比页面其它元素慢半拍。 */
+      transition: none;
     }
 
     /* 焦点不再画外发光（和整站的「发丝线 + 柔和表面」不搭），
-       只把边框换成够对比度的 accent，并让输入区微微变成柔和表面。 */
+       只把边框换成够对比度的中性前景色，并让输入区微微变成柔和表面。 */
     input:focus {
-      border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+      border-color: color-mix(in srgb, var(--foreground) 35%, var(--border));
       background: color-mix(in srgb, var(--muted) 45%, var(--background));
     }
 
@@ -384,7 +383,7 @@ const tags = getUniqueTags(posts);
 
     .pagefind-ui__search-clear:focus-visible,
     .pagefind-ui__result-title a:focus-visible {
-      outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      outline: 2px solid color-mix(in srgb, var(--foreground) 30%, transparent);
       outline-offset: 2px;
     }
 
@@ -415,7 +414,7 @@ const tags = getUniqueTags(posts);
     }
 
     .pagefind-ui__result-title a {
-      color: var(--accent);
+      color: var(--foreground);
       text-decoration: none;
       text-underline-offset: 4px;
     }
@@ -433,7 +432,7 @@ const tags = getUniqueTags(posts);
     }
 
     .pagefind-ui__result-excerpt mark {
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      background: color-mix(in srgb, var(--foreground) 10%, transparent);
       color: var(--foreground);
       border-radius: 2px;
       padding: 0 0.1em;
@@ -468,9 +467,9 @@ const tags = getUniqueTags(posts);
     }
 
     .pagefind-ui__button:hover {
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 5%, transparent);
+      border-color: color-mix(in srgb, var(--foreground) 30%, var(--border));
+      color: var(--foreground);
+      background: color-mix(in srgb, var(--muted) 55%, transparent);
     }
 
     .pagefind-ui__result-nested .pagefind-ui__result-link:before {
@@ -505,19 +504,19 @@ const tags = getUniqueTags(posts);
 
   @media (hover: hover) {
     .tag-chip:hover {
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 6%, transparent);
+      border-color: color-mix(in srgb, var(--foreground) 30%, var(--border));
+      color: var(--foreground);
+      background: color-mix(in srgb, var(--muted) 55%, transparent);
     }
 
     .tag-chip:hover .tag-chip__count {
-      color: color-mix(in srgb, var(--accent) 70%, transparent);
+      color: color-mix(in srgb, var(--foreground) 55%, transparent);
     }
   }
 
   .tag-chip:active {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    color: var(--accent);
+    border-color: color-mix(in srgb, var(--foreground) 40%, var(--border));
+    color: var(--foreground);
   }
 
   /* 触屏设备没有物理键盘，隐藏 / 快捷键提示 */

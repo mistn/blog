@@ -12,7 +12,7 @@ function isTabItemContainer(node) {
 }
 
 export function remarkTabsPlugin() {
-  return function (tree, file) {
+  return function (tree, _file) {
     const newChildren = [];
     let i = 0;
 

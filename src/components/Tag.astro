@@ -23,8 +23,8 @@ const {
     href={localizePath(`/tags/${tag}/`, locale)}
     class:list={[
       "group inline-flex items-center gap-1 border-b border-transparent text-foreground/64 no-underline transition-colors",
-      "hover:border-accent/45 hover:text-accent",
-      "focus-visible:border-accent/55 focus-visible:text-accent",
+      "hover:border-foreground/30 hover:text-foreground",
+      "focus-visible:border-foreground/40 focus-visible:text-foreground",
       { "h-7 leading-7 px-0.5 text-sm": size === "sm" },
       { "h-7 leading-7 px-0.5 text-base font-medium": size === "md" },
       { "h-7 leading-7 px-1 text-lg font-semibold": size === "lg" },
@@ -34,7 +34,7 @@ const {
     {tagName}
   </a>
   {count !== undefined && count > 1 && (
-    <span class="absolute -top-2 -right-3 flex min-w-4 items-center justify-center px-1 text-[10px] leading-none text-foreground/45">
+    <span class="absolute -top-2 -right-3 flex min-w-4 items-center justify-center px-1 text-[10px] leading-none text-foreground/60">
       {count}
     </span>
   )}

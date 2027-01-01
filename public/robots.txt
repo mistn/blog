@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /404/
-Disallow: /en/404/
 
 Sitemap: https://miuarc.com/sitemap-index.xml

@@ -10,33 +10,27 @@ import { getLocaleFromPath, localizePath, normalizePath, ui } from "@/i18n";
 const locale = getLocaleFromPath(Astro.url.pathname);
 const copy = ui[locale];
 
+const [brandName, ...brandDomainParts] = SITE.brand.split(".");
+const brandSuffix =
+  brandDomainParts.length > 0 ? `.${brandDomainParts.join(".")}` : "";
+
 const getHref = (path: string) => localizePath(path, locale);
 const currentPath = normalizePath(Astro.url.pathname);
 const isActive = (path: string) => currentPath === normalizePath(getHref(path));
 const navItems = getNavItems();
 ---
 
-<header id="site-topbar" class="site-topbar sticky top-0 z-30">
-  <div class="topbar-row mx-auto w-full max-w-4xl px-5 sm:px-6">
+<header id="site-topbar" class="site-topbar">
+  <div class="topbar-row mx-auto w-full max-w-3xl px-5 sm:px-6">
     <div class="flex items-center justify-between gap-3">
-      <!-- 站点标识：头像 + 站名 -->
+      <!-- 站点标识：手写 wordmark，头像交给首页介绍块 -->
       <a
         href={getHref("/")}
-        class="group flex min-w-0 shrink items-center gap-2.5"
-        aria-label={SITE.title}
+        class="flex min-w-0 shrink items-baseline gap-0.5"
+        aria-label={SITE.brand}
       >
-        <img
-          src="/avatar.avif"
-          alt=""
-          width="32"
-          height="32"
-          class="size-8 shrink-0 rounded-full object-cover transition-transform duration-200 group-hover:scale-105"
-        />
-        <span
-          class="truncate text-[15px] font-medium tracking-tight text-foreground"
-        >
-          {SITE.title}
-        </span>
+        <span class="site-wordmark">{brandName}</span>
+        {brandSuffix && <span class="site-wordmark-suffix">{brandSuffix}</span>}
       </a>
 
       <!-- 桌面端主导航 -->
@@ -123,37 +117,23 @@ const navItems = getNavItems();
       </div>
     </div>
   </div>
-  <!-- ===== 移动端顶栏展开菜单 =====
-       参考 AstroPaper：菜单留在文档流里，展开时把 hidden 去掉（display 恢复），
-       header 随之变高，下方内容被自然顶下去；收起时重新 hidden。
-       不用 absolute、不盖内容、不加遮罩、不锁滚动。 -->
+  <!-- ===== 移动端下拉菜单 ===== -->
   <div id="mobile-dropdown" class="mobile-sheet lg:hidden" hidden>
     <nav class="sheet-list" aria-label={copy.nav.menu}>
       {
-        navItems.map(item => {
-          const Icon = item.icon;
-          return (
-            <a
-              href={getHref(item.path)}
-              class="sheet-item"
-              aria-current={isActive(item.path) ? "page" : undefined}
-              data-menu-link
-            >
-              <Icon class="size-[18px] shrink-0" />
-              <span class="truncate">{copy.nav[item.labelKey]}</span>
-            </a>
-          );
-        })
-      }
-      {/* 两列网格下，奇数个导航项会空出右下角，补一个格子盖住分隔线底色 */}
-      {
-        navItems.length % 2 === 1 && (
-          <span class="sheet-filler" aria-hidden="true" />
-        )
+        navItems.map(item => (
+          <a
+            href={getHref(item.path)}
+            class="sheet-item"
+            aria-current={isActive(item.path) ? "page" : undefined}
+            data-menu-link
+          >
+            {copy.nav[item.labelKey]}
+          </a>
+        ))
       }
     </nav>
 
-    <!-- 底部工具行：搜索 / 主题，低频操作共用一行，不给导航列表加高 -->
     <div class="sheet-utils">
       <a
         href={localizePath("/search", locale)}
@@ -195,9 +175,6 @@ const navItems = getNavItems();
   function getSheet() {
     return document.getElementById("mobile-dropdown");
   }
-  function getTopbar() {
-    return document.getElementById("site-topbar");
-  }
   function getToggle() {
     return document.getElementById("menu-toggle");
   }
@@ -215,18 +192,19 @@ const navItems = getNavItems();
       "aria-label",
       open ? toggle.dataset.closeLabel : toggle.dataset.openLabel
     );
-    // 菜单展开时顶栏要变成不透明实色，否则页面内容会从顶栏那条透出来。
-    const bar = getTopbar();
-    if (bar) bar.classList.toggle("menu-open", open);
   }
 
   function openMenu() {
     const sheet = getSheet();
     if (!sheet) return;
 
-    // 菜单在文档流里：显示出来 header 就被撑高，页面内容跟着下移。
     sheet.hidden = false;
     setExpanded(true);
+
+    // 打开后把焦点送进菜单，Tab 会在菜单内部循环。
+    sheet
+      .querySelector("a[href], button:not([disabled])")
+      ?.focus({ preventScroll: true });
   }
 
   function closeMenu(returnFocus) {
@@ -262,16 +240,40 @@ const navItems = getNavItems();
       return;
     }
 
-    // 点击抽屉以外的区域也收起：菜单是浮层，点下面正文应该回到阅读。
-    // 抽屉内部（含主题按钮）不算外部，不会误关。
+    // 下拉菜单点外面收起；点主题按钮等菜单内部控件不算外面。
     if (isMenuOpen() && !target.closest("#mobile-dropdown")) {
       closeMenu(false);
     }
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || !isMenuOpen()) return;
-    closeMenu(true);
+    if (!isMenuOpen()) return;
+
+    if (e.key === "Escape") {
+      closeMenu(true);
+      return;
+    }
+
+    if (e.key !== "Tab") return;
+
+    const sheet = getSheet();
+    if (!sheet) return;
+
+    const focusables = Array.from(
+      sheet.querySelectorAll("a[href], button:not([disabled])")
+    );
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   document.addEventListener("astro:before-swap", closeMenuSilent);
@@ -282,79 +284,34 @@ const navItems = getNavItems();
   });
 </script>
 
-<script is:inline>
-  (function initTopbarScroll() {
-    if (window.__topbarScrollInit) return;
-    window.__topbarScrollInit = true;
-
-    function sync() {
-      const bar = document.getElementById("site-topbar");
-      if (!bar) return;
-      bar.classList.toggle("is-scrolled", window.scrollY > 4);
-    }
-
-    window.addEventListener("scroll", sync, { passive: true });
-    document.addEventListener("astro:page-load", sync);
-    sync();
-  })();
-</script>
-
 <style>
   .site-topbar {
+    position: relative;
+    z-index: 30;
     background: transparent;
-    border-bottom: 1px solid transparent;
-    /* margin-bottom 参与「收回顶栏高度」的补偿，见 .is-scrolled */
-    transition:
-      background-color 0.25s ease,
-      border-color 0.25s ease,
-      margin-bottom 0.25s ease;
   }
 
   .site-topbar .topbar-row {
     padding-top: 22px;
     padding-bottom: 16px;
-    transition:
-      padding-top 0.25s ease,
-      padding-bottom 0.25s ease;
   }
 
-  .site-topbar.is-scrolled {
-    /* 80% 不透明度在「毛玻璃可见」和「背后文字不干扰」之间取平衡。
-       blur(16px) 把穿透过来的内容糊到认不出字，这样即使 20% 透明也能看。 */
-    background: color-mix(in srgb, var(--background) 80%, transparent);
-    /* iOS Safari 对 position:sticky + backdrop-filter 有已知 bug，
-       必须触发 GPU 层才会渲染毛玻璃。 */
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
-    border-bottom-color: var(--border);
-
-    /* 顶栏在滚动后会收窄 18px（padding-top 22→10、padding-bottom 16→10）。
-       sticky 元素仍占文档流，高度一变，整个文档高度就跟着变，浏览器会把
-       滚动位置拉回去补偿；被拉回后 scrollY 跌破阈值，is-scrolled 又失效，
-       顶栏重新变高 —— 于是卡在顶部反复上下抖。
-       用等量的 margin-bottom 把少掉的高度补回来（两者同一条过渡曲线，
-       所以每一帧的总高度都恒为 79px），文档高度不变，反馈环就断了。
-       若以后调整上面两组 padding，这里的 18px 要同步改。 */
-    margin-bottom: 18px;
+  .site-wordmark {
+    font-family: var(--font-wordmark);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--foreground);
   }
 
-  .site-topbar.is-scrolled .topbar-row {
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-
-  /* 菜单展开时顶栏不再强制不透明：保留毛玻璃，
-     和抽屉的柔和表面保持同一种质感；只把下边线压淡，
-     避免在玻璃和实心面板之间出现一条生硬的分界。 */
-  .site-topbar.menu-open {
-    border-bottom-color: color-mix(in srgb, var(--border) 55%, transparent);
-  }
-
-  /* 滚动后展开菜单时，顶栏下方就是实心的抽屉面板。
-     顶栏仍保持毛玻璃，但把不透明度提到 92%：
-     既有玻璃的质感，又不会因为透出正文而和面板差出一个色阶（深色模式尤其明显）。 */
-  .site-topbar.is-scrolled.menu-open {
-    background: color-mix(in srgb, var(--background) 92%, transparent);
+  .site-wordmark-suffix {
+    font-family: var(--font-ui-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: color-mix(in srgb, var(--foreground) 60%, transparent);
   }
 
   .icon-btn {
@@ -372,7 +329,7 @@ const navItems = getNavItems();
 
   @media (hover: hover) {
     .icon-btn:hover {
-      color: var(--accent);
+      color: var(--foreground);
       background: var(--muted);
     }
   }
@@ -382,108 +339,92 @@ const navItems = getNavItems();
   }
 
   .icon-btn[aria-current="page"] {
-    color: var(--accent);
+    color: var(--foreground);
+    background: var(--muted);
   }
 
-  /* 移动端菜单：留在文档流里，展开时把 hidden 去掉，
-     header 被自然撑高，正文跟着下移；如果页面已经滚动，
-     浏览器会补偿滚动位置，表现为原地展开（见下方 is-scrolled 的说明）。
-     没有绝对定位、没有遮罩、不锁页面滚动。 */
+  /* 移动端下拉菜单：挂在顶栏下方的浮层卡片 */
   .mobile-sheet {
-    background: var(--background);
-    /* 顶栏是 sticky 的：横屏等超矮视口下，菜单不能高过视口，
-       否则底部会被顶出屏幕且滚不回来。超出时让菜单自己滚。 */
-    max-height: calc(100vh - 5.5rem);
-    max-height: calc(100dvh - 5.5rem);
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 1rem;
+    right: 1rem;
+    z-index: 10;
+    max-width: 24rem;
+    max-height: min(70vh, 32rem);
+    margin-inline: auto;
+    padding: 6px;
     overflow-y: auto;
     overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--background);
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+    animation: sheet-in 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .mobile-sheet[hidden] {
     display: none;
   }
 
-  /* 页面已经滚动时展开：sticky 顶栏 + 浏览器的 scroll anchoring 会让正文
-     视觉上原地不动，菜单表现为「盖住」上方内容（关闭后滚动位置原样还原）。
-     这时补一层柔和投影，让下面的内容读成「被一层盖住」而不是「被裁掉」。 */
-  .site-topbar.is-scrolled .mobile-sheet {
-    border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-    box-shadow: 0 16px 30px -20px rgb(0 0 0 / 0.5);
-  }
-
-  /* 两列网格：6 项铺成 3 行，抽屉从 ~335px 降到 ~200px。
-     和顶栏的毛玻璃统一成「柔和表面」语言：不画满格硬线，
-     用留白 + 圆角 hover/active 区分条目，避免表格感。 */
   .sheet-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 2px;
-    padding: 6px;
-    background: transparent;
   }
 
-  .sheet-item,
-  .sheet-filler {
-    position: relative;
+  .sheet-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-width: 0;
-    padding: 12px 14px;
+    padding: 10px 12px;
     border-radius: 10px;
-    background: transparent;
     font-size: 15px;
+    font-weight: 500;
     line-height: 1.4;
     color: color-mix(in srgb, var(--foreground) 70%, transparent);
+    text-decoration: none;
     transition:
       color 0.16s ease,
       background-color 0.16s ease;
   }
 
-  /* 导航项为奇数个时补一个空格子，避免右下角露出 border 底色 */
-  .sheet-filler {
-    pointer-events: none;
+  .sheet-item[aria-current="page"] {
+    color: var(--foreground);
   }
 
-  .sheet-item svg {
-    opacity: 0.6;
-    transition: opacity 0.16s ease;
+  .sheet-item[aria-current="page"]::before {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 5px;
+    margin-right: 8px;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--foreground) 45%, transparent);
   }
 
-  @media (hover: hover) {
-    .sheet-item:not([aria-current="page"]):hover {
-      /* 比选中态轻一档：hover 只是“鼠标在这”，不该像第二个当前页 */
-      background: color-mix(in srgb, var(--muted) 65%, transparent);
-      color: var(--foreground);
-    }
-
-    .sheet-item:not([aria-current="page"]):hover svg {
-      opacity: 0.85;
-    }
-  }
-
-  .sheet-item:not([aria-current="page"]):active {
+  .sheet-item:active {
     background: var(--muted);
     color: var(--foreground);
   }
 
-  /* 当前页：和 hover 同形状的淡色圆角块，左右两列都对齐 */
-  .sheet-item[aria-current="page"] {
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-    color: var(--accent);
+  @media (hover: hover) {
+    .sheet-item:hover {
+      background: color-mix(in srgb, var(--muted) 65%, transparent);
+      color: var(--foreground);
+    }
+
+    .sheet-item[aria-current="page"]:hover {
+      color: var(--foreground);
+    }
   }
 
-  .sheet-item[aria-current="page"] svg {
-    opacity: 1;
-  }
-
-  /* 抽屉底部工具行：搜索做成字段，主题做成和顶栏一致的圆形图标按钮 */
+  /* 底部工具行：搜索做成字段，主题做成圆形图标按钮 */
   .sheet-utils {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
-    /* 只留一条很淡的分界，和网格的柔和表面保持一致 */
+    margin-top: 4px;
+    padding: 8px 6px 6px;
     border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
   }
 
@@ -493,16 +434,14 @@ const navItems = getNavItems();
     min-width: 0;
     align-items: center;
     gap: 8px;
-    height: 38px;
-    /* 左内边距 10px：搜索图标和上面导航项的图标列对齐 */
-    padding: 0 12px 0 10px;
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--muted) 55%, transparent);
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--muted) 60%, transparent);
     font-size: 13.5px;
     color: color-mix(in srgb, var(--foreground) 60%, transparent);
-    transition:
-      color 0.16s ease,
-      background-color 0.16s ease;
+    /* 和页面主题同步切换，避免慢半拍。 */
+    transition: none;
   }
 
   .sheet-util-search svg {
@@ -528,7 +467,7 @@ const navItems = getNavItems();
 
   /* 当前在搜索页时点亮搜索字段 */
   .sheet-util-search[aria-current="page"] {
-    color: var(--accent);
+    color: var(--foreground);
   }
 
   .sheet-util-search[aria-current="page"] svg {
@@ -541,8 +480,8 @@ const navItems = getNavItems();
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 9999px;
     color: color-mix(in srgb, var(--foreground) 62%, transparent);
     transition:
@@ -552,7 +491,7 @@ const navItems = getNavItems();
 
   @media (hover: hover) {
     .sheet-util-icon:hover {
-      color: var(--accent);
+      color: var(--foreground);
       background: var(--muted);
     }
   }
@@ -561,23 +500,20 @@ const navItems = getNavItems();
     background: var(--muted);
   }
 
-  @supports (backdrop-filter: blur(1px)) {
-    .site-topbar.is-scrolled {
-      backdrop-filter: blur(16px) saturate(140%);
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
     }
-  }
-  @supports (-webkit-backdrop-filter: blur(1px)) {
-    .site-topbar.is-scrolled {
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 
-  /* 不支持 backdrop-filter 时顶栏没有磨砂，用更实的背景保证可读性 */
-  @supports not (
-    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-  ) {
-    .site-topbar.is-scrolled {
-      background: color-mix(in srgb, var(--background) 92%, transparent);
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-sheet {
+      animation: none;
     }
   }
 </style>
