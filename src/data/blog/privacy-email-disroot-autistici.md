@@ -8,8 +8,12 @@ tags:
   - Disroot
   - Autistici
   - 邮箱
-description: 介绍两个注重隐私和去中心化的邮箱服务——Disroot 和 Autistici，包含注册流程和功能展示。
+description: 介绍 Disroot 和 Autistici 两个隐私邮箱；Autistici 已于 2026 年关停，本文保留作记录。
 ---
+
+> **2026 年更新**：A/I（Autistici/Inventati）邮箱已关停，本文仅作记录，请勿再按文中步骤注册。
+>
+> 据美国财政部公告，Autistici Inventati 已于 2026 年 8 月被 OFAC 列入制裁名单（[官方公告](https://home.treasury.gov/news/press-releases/sb0616)）。
 
 > [Disroot](https://webmail.disroot.org/) 侧重于开放网络与去中心化，提供友好的免追踪邮箱与协作工具；[Autistici](https://www.autistici.org/) 则坚持独立与去商品化，以社区自治的方式维护基础通信安全。
 
@@ -40,6 +44,8 @@ description: 介绍两个注重隐私和去中心化的邮箱服务——Disroot
 ![](https://s3.2731515.xyz/PicGo/202607022211274hQvQs.webp)
 
 ## 2. Autistici 邮箱
+
+> 该服务已于 2026 年关停，以下注册流程仅作记录。
 
 > **空间容量**：无限制，但是最好不要滥用
 >
@@ -78,3 +84,5 @@ Autistici/Inventati 是一个承认并提倡反资本主义、反种族主义、
 
 - [Disroot 官方文档](https://howto.disroot.org/en)
 - [Autistici 官方文档](https://www.autistici.org/)
+- [美国财政部公告（2026-08-26）](https://home.treasury.gov/news/press-releases/sb0616)
+- [Wikipedia：Autistici/Inventati](https://en.wikipedia.org/wiki/Autistici/Inventati)
