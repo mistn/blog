@@ -55,7 +55,7 @@ const friends: FriendLink[] = [
   {
     name: "wutong-yu-blog",
     href: "https://wutongyu.site",
-    avatar: "https://wutongyu.site/cat-icon.svg",
+    avatar: "https://www.wutongyu.site/favicon.ico",
     description: "全栈&Agent 开发和我的随想",
   },
   {
@@ -79,14 +79,14 @@ const friends: FriendLink[] = [
   {
     name: "顾拾柒",
     blog: "Olinl Blog",
-    href: "https://blog.olinl.com/",
+    href: "https://olinl.com/",
     avatar: "https://q2.qlogo.cn/headimg_dl?dst_uin=9892214&spec=0",
     description: "分享、实践、学习",
   },
   {
     name: "胡杨怕火",
-    href: "https://funingna-wakawaka.github.io/",
-    avatar: "https://funingna-wakawaka.github.io/images/0.png",
+    href: "https://blog.desertpoplar.com/",
+    avatar: "https://blog.desertpoplar.com/avatar.webp",
     description: "传递笑容魔法的Ciallo～(∠・ω< )⌒☆",
   },
   {
@@ -100,12 +100,6 @@ const friends: FriendLink[] = [
     href: "https://blog.zuodev.top",
     avatar: "https://blog.zuodev.top/file/picture/User.jpg",
     description: "记录生活、分享技术。",
-  },
-  {
-    name: "E猫的猫窝",
-    href: "https://emaostudio.online",
-    avatar: "https://emaostudio.online/avatar.jpg",
-    description: "vibe coding、AIGC、游戏和世界观脑洞记录处",
   },
   {
     name: "爱吃可比克的鲸鱼",
