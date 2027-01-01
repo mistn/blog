@@ -52,27 +52,25 @@ const navItems = getNavItems();
             <IconSearch class="size-5" />
           </a>
 
-          {
-            SITE.lightAndDarkMode && (
-              <button
-                id="theme-btn-desktop"
-                type="button"
-                class="icon-btn"
-                title={copy.nav.theme}
-                aria-label={copy.nav.theme}
-                aria-live="polite"
+          {SITE.lightAndDarkMode && (
+            <button
+              id="theme-btn-desktop"
+              type="button"
+              class="icon-btn"
+              title={copy.nav.theme}
+              aria-label={copy.nav.theme}
+              aria-live="polite"
+            >
+              <span
+                data-theme-icon-anchor
+                class="pointer-events-none relative block size-5"
+                aria-hidden="true"
               >
-                <span
-                  data-theme-icon-anchor
-                  class="pointer-events-none relative block size-5"
-                  aria-hidden="true"
-                >
-                  <IconMoon class="absolute inset-0 size-full scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                  <IconSunHigh class="absolute inset-0 size-full scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-                </span>
-              </button>
-            )
-          }
+                <IconMoon class="absolute inset-0 size-full scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+                <IconSunHigh class="absolute inset-0 size-full scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+              </span>
+            </button>
+          )}
         </div>
 
         <!-- 移动端只留菜单：搜索和主题都收进抽屉底部的工具行 -->
@@ -120,18 +118,16 @@ const navItems = getNavItems();
   <!-- ===== 移动端下拉菜单 ===== -->
   <div id="mobile-dropdown" class="mobile-sheet lg:hidden" hidden>
     <nav class="sheet-list" aria-label={copy.nav.menu}>
-      {
-        navItems.map(item => (
-          <a
-            href={getHref(item.path)}
-            class="sheet-item"
-            aria-current={isActive(item.path) ? "page" : undefined}
-            data-menu-link
-          >
-            {copy.nav[item.labelKey]}
-          </a>
-        ))
-      }
+      {navItems.map(item => (
+        <a
+          href={getHref(item.path)}
+          class="sheet-item"
+          aria-current={isActive(item.path) ? "page" : undefined}
+          data-menu-link
+        >
+          {copy.nav[item.labelKey]}
+        </a>
+      ))}
     </nav>
 
     <div class="sheet-utils">
@@ -146,27 +142,25 @@ const navItems = getNavItems();
         <IconSearch class="size-4 shrink-0" />
         <span class="truncate">{copy.nav.search}</span>
       </a>
-      {
-        SITE.lightAndDarkMode && (
-          <button
-            id="theme-btn"
-            type="button"
-            class="sheet-util-icon"
-            title={copy.nav.theme}
-            aria-label={copy.nav.theme}
-            aria-live="polite"
+      {SITE.lightAndDarkMode && (
+        <button
+          id="theme-btn"
+          type="button"
+          class="sheet-util-icon"
+          title={copy.nav.theme}
+          aria-label={copy.nav.theme}
+          aria-live="polite"
+        >
+          <span
+            data-theme-icon-anchor
+            class="pointer-events-none relative block size-[18px]"
+            aria-hidden="true"
           >
-            <span
-              data-theme-icon-anchor
-              class="pointer-events-none relative block size-[18px]"
-              aria-hidden="true"
-            >
-              <IconMoon class="absolute inset-0 size-full scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-              <IconSunHigh class="absolute inset-0 size-full scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-            </span>
-          </button>
-        )
-      }
+            <IconMoon class="absolute inset-0 size-full scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+            <IconSunHigh class="absolute inset-0 size-full scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+          </span>
+        </button>
+      )}
     </div>
   </div>
 </header>

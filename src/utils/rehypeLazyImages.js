@@ -1,5 +1,5 @@
 export function rehypeLazyImages() {
-  return (tree) => {
+  return tree => {
     walk(tree);
   };
 }

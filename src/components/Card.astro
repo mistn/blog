@@ -4,7 +4,6 @@ import { getPath } from "@/utils/getPath";
 import { getLocaleFromPath, localizePath, type Locale } from "@/i18n";
 import Datetime from "./Datetime.astro";
 
-
 type Props = {
   variant?: "h2" | "h3" | "home";
   locale?: Locale;
@@ -55,7 +54,6 @@ const HeadingTag = isHome ? "h2" : Heading;
     ]}
   >
     <Datetime {...props} locale={locale} class="" />
-
   </div>
   <p
     class:list={[

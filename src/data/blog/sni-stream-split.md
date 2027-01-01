@@ -12,6 +12,7 @@ tags:
   - 1Panel
 description: OpenResty 443 端口冲突解决与 SNI 分流配置记录。
 ---
+
 > 系统环境：1Panel + OpenResty (Docker) + 3x-ui + Cloudflare
 >
 > 目标：通过 Nginx `stream` 模块实现 443 端口复用，根据 SNI 自动分流 隧道流量与建站流量。
@@ -48,7 +49,7 @@ stream {
         listen 443;
         listen [::]:443;
         proxy_pass $backend_name;
-        ssl_preread on; 
+        ssl_preread on;
     }
 }
 ```
@@ -105,4 +106,3 @@ docker restart <1Panel-openresty容器名>
 ```
 
 保存并使其生效
-

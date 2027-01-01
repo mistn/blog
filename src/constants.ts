@@ -26,12 +26,7 @@ export const SOCIALS: Social[] = [
 ] as const;
 
 export type NavLabelKey =
-  | "home"
-  | "archives"
-  | "anime"
-  | "friends"
-  | "tools"
-  | "about";
+  "home" | "archives" | "anime" | "friends" | "tools" | "about";
 
 export interface NavItem {
   /** 路由路径，实际渲染时会走 localizePath */
@@ -62,5 +57,3 @@ export const NAV_ITEMS: NavItem[] = [
 /** 过滤掉关闭的栏目，桌面标签栏和移动端下拉菜单都走这个。 */
 export const getNavItems = (): NavItem[] =>
   NAV_ITEMS.filter(item => !item.hidden);
-
-

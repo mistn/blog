@@ -4,16 +4,14 @@ import LinkButton from "./LinkButton.astro";
 ---
 
 <div class="flex flex-wrap items-center gap-3 text-foreground/68">
-  {
-    SOCIALS.map(social => (
-      <LinkButton
-        href={social.href}
-        class="-m-1.5 rounded-full p-1.5 transition hover:text-foreground"
-        title={social.linkTitle}
-      >
-        <social.icon class="inline-block size-5 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent" />
-        <span class="sr-only">{social.linkTitle}</span>
-      </LinkButton>
-    ))
-  }
+  {SOCIALS.map(social => (
+    <LinkButton
+      href={social.href}
+      class="-m-1.5 rounded-full p-1.5 transition hover:text-foreground"
+      title={social.linkTitle}
+    >
+      <social.icon class="inline-block size-5 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent" />
+      <span class="sr-only">{social.linkTitle}</span>
+    </LinkButton>
+  ))}
 </div>

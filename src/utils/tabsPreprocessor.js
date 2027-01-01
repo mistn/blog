@@ -4,7 +4,11 @@ const TAB_BLOCK_RE = /(?<!\S)::::[ \t]*tabs[ \t]*\n([\s\S]*?)::::/g;
 const TAB_ITEM_RE = /^:::[ \t]*tab-item[ \t]+(.+)$/gm;
 
 function escapeAttr(str) {
-  return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
 export function transformTabs(markdown) {
@@ -20,7 +24,11 @@ export function transformTabs(markdown) {
     let m;
     const r = new RegExp(TAB_ITEM_RE, "gm");
     while ((m = r.exec(inner)) !== null) {
-      items.push({ title: m[1].trim(), start: m.index + m[0].length, end: inner.length });
+      items.push({
+        title: m[1].trim(),
+        start: m.index + m[0].length,
+        end: inner.length,
+      });
       if (items.length > 1) {
         items[items.length - 2].end = m.index;
       }
@@ -45,7 +53,9 @@ function buildTabHTML(tabs) {
   lines.push(`<my-tabs id="${id}" class="tabs" data-tabs="${id}">`);
 
   for (let i = 0; i < tabs.length; i++) {
-    lines.push(`  <my-tab title="${escapeAttr(tabs[i].title)}"${i === 0 ? " active" : ""}>`);
+    lines.push(
+      `  <my-tab title="${escapeAttr(tabs[i].title)}"${i === 0 ? " active" : ""}>`
+    );
     lines.push(tabs[i].html);
     lines.push("  </my-tab>");
   }

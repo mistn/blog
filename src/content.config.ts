@@ -13,10 +13,9 @@ const blog = defineCollection({
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       // 兼容普通字符串和 Keystatic 的 slug 对象 { name, slug }
-      title: z.union([
-        z.string(),
-        z.object({ name: z.string(), slug: z.string() }),
-      ]).transform(v => (typeof v === "string" ? v : v.name)),
+      title: z
+        .union([z.string(), z.object({ name: z.string(), slug: z.string() })])
+        .transform(v => (typeof v === "string" ? v : v.name)),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),

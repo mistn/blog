@@ -56,53 +56,51 @@ const navBtnClass =
 const navDisabledClass = "text-foreground/20";
 ---
 
-{
-  lastPage > 1 && (
-    <nav
-      class="mt-8 mb-4 flex items-center justify-center gap-1"
-      role="navigation"
-      aria-label="Pagination Navigation"
-    >
-      {prevUrl ? (
-        <a
-          href={prevUrl}
-          class={navBtnClass}
-          aria-label={copy.actions.previousPageLabel}
-        >
-          ‹
-        </a>
-      ) : (
-        <span class={[navBtnClass, navDisabledClass].join(" ")}>‹</span>
-      )}
+{lastPage > 1 && (
+  <nav
+    class="mt-8 mb-4 flex items-center justify-center gap-1"
+    role="navigation"
+    aria-label="Pagination Navigation"
+  >
+    {prevUrl ? (
+      <a
+        href={prevUrl}
+        class={navBtnClass}
+        aria-label={copy.actions.previousPageLabel}
+      >
+        ‹
+      </a>
+    ) : (
+      <span class={[navBtnClass, navDisabledClass].join(" ")}>‹</span>
+    )}
 
-      {pages.map(p =>
-        p === "..." ? (
-          <span class="inline-flex h-8 min-w-[2rem] items-center justify-center text-sm text-foreground/60">
-            ⋯
-          </span>
-        ) : p === currentPage ? (
-          <span class={[linkClass, activeClass].join(" ")}>{p}</span>
-        ) : (
-          <a href={buildPageUrl(p)} class={linkClass}>
-            {p}
-          </a>
-        )
-      )}
-
-      {nextUrl ? (
-        <a
-          href={nextUrl}
-          class={navBtnClass}
-          aria-label={copy.actions.nextPageLabel}
-        >
-          ›
-        </a>
+    {pages.map(p =>
+      p === "..." ? (
+        <span class="inline-flex h-8 min-w-[2rem] items-center justify-center text-sm text-foreground/60">
+          ⋯
+        </span>
+      ) : p === currentPage ? (
+        <span class={[linkClass, activeClass].join(" ")}>{p}</span>
       ) : (
-        <span class={[navBtnClass, navDisabledClass].join(" ")}>›</span>
-      )}
-    </nav>
-  )
-}
+        <a href={buildPageUrl(p)} class={linkClass}>
+          {p}
+        </a>
+      )
+    )}
+
+    {nextUrl ? (
+      <a
+        href={nextUrl}
+        class={navBtnClass}
+        aria-label={copy.actions.nextPageLabel}
+      >
+        ›
+      </a>
+    ) : (
+      <span class={[navBtnClass, navDisabledClass].join(" ")}>›</span>
+    )}
+  </nav>
+)}
 
 <style>
   .page-num {

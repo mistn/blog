@@ -137,13 +137,13 @@ Bitwarden 生成器页面的电子邮箱域名可以不用填写
 
 ## 7. 总结
 
-| 服务 | 免费限制 | 推荐度 |
-| --- | --- | --- |
-| Addy.io | 月流量 10MB | 一般 |
-| DuckDuckGo | 无限别名、无流量限制 | 首选推荐 |
-| Fastmail | 无免费版 | 不推荐 |
-| Forward Email | 只支持自有域名 | 不推荐 |
-| Firefox Relay | 最多 50 个马甲 | 可选 |
-| SimpleLogin | 免费版 10 个别名 | 一般 |
+| 服务          | 免费限制             | 推荐度   |
+| ------------- | -------------------- | -------- |
+| Addy.io       | 月流量 10MB          | 一般     |
+| DuckDuckGo    | 无限别名、无流量限制 | 首选推荐 |
+| Fastmail      | 无免费版             | 不推荐   |
+| Forward Email | 只支持自有域名       | 不推荐   |
+| Firefox Relay | 最多 50 个马甲       | 可选     |
+| SimpleLogin   | 免费版 10 个别名     | 一般     |
 
 省流：直接用 DuckDuckGo 邮箱最方便

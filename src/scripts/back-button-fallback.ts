@@ -40,8 +40,9 @@ function handleBackButtonClick(e: Event) {
   // otherwise allow default href (usually home)
 }
 
-document.addEventListener("click", (e) => {
-  const target = e.target instanceof Element ? e.target.closest("#back-button") : null;
+document.addEventListener("click", e => {
+  const target =
+    e.target instanceof Element ? e.target.closest("#back-button") : null;
   if (target instanceof HTMLAnchorElement && target.id === "back-button") {
     handleBackButtonClick(e);
   }

@@ -21,38 +21,34 @@ const { items } = Astro.props;
 ---
 
 <div data-post-list>
-  {
-    items.map(post => (
-      <article class="py-3.5" data-post-item>
-        <div class="flex items-baseline justify-between gap-4">
-          <a
-            href={post.href}
-            data-post-link
-            class="min-w-0 break-words text-base leading-snug font-normal tracking-tight text-foreground transition-colors hover:underline hover:decoration-foreground/40 hover:underline-offset-4 active:opacity-60 sm:text-[1.0625rem]"
-          >
-            {post.title}
-          </a>
-          <time
-            datetime={post.datetime}
-            class="hidden shrink-0 text-sm tabular-nums text-foreground/60 sm:block"
-          >
-            {post.dateLabel}
-          </time>
-        </div>
-        <div class="mt-1 flex items-baseline justify-between gap-3">
-          <p
-            class="min-w-0 line-clamp-1 text-sm leading-relaxed text-foreground/60"
-          >
-            {post.description}
-          </p>
-          <time
-            datetime={post.datetime}
-            class="shrink-0 text-[13px] tabular-nums text-foreground/60 sm:hidden"
-          >
-            {post.dateLabel}
-          </time>
-        </div>
-      </article>
-    ))
-  }
+  {items.map(post => (
+    <article class="py-3.5" data-post-item>
+      <div class="flex items-baseline justify-between gap-4">
+        <a
+          href={post.href}
+          data-post-link
+          class="min-w-0 break-words text-base leading-snug font-normal tracking-tight text-foreground transition-colors hover:underline hover:decoration-foreground/40 hover:underline-offset-4 active:opacity-60 sm:text-[1.0625rem]"
+        >
+          {post.title}
+        </a>
+        <time
+          datetime={post.datetime}
+          class="hidden shrink-0 text-sm tabular-nums text-foreground/60 sm:block"
+        >
+          {post.dateLabel}
+        </time>
+      </div>
+      <div class="mt-1 flex items-baseline justify-between gap-3">
+        <p class="min-w-0 line-clamp-1 text-sm leading-relaxed text-foreground/60">
+          {post.description}
+        </p>
+        <time
+          datetime={post.datetime}
+          class="shrink-0 text-[13px] tabular-nums text-foreground/60 sm:hidden"
+        >
+          {post.dateLabel}
+        </time>
+      </div>
+    </article>
+  ))}
 </div>

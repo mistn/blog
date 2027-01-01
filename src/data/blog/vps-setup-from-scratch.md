@@ -171,7 +171,7 @@ sudo ufw allow 443/tcp
 ```
 
 - 放行 1Panel 面板专属端口
-`12345` 替换成刚才安装 1Panel 时设置的真实端口号
+  `12345` 替换成刚才安装 1Panel 时设置的真实端口号
 
 ```bash
 sudo ufw allow 12345/tcp
@@ -192,7 +192,7 @@ sudo ufw status verbose
 ### 4.4 修改默认的 22 端口
 
 1. 在 Azure 面板放行新端口
-找一个随机高位端口**添加入站端口规则**
+   找一个随机高位端口**添加入站端口规则**
 
 2. 在 1Panel 面板放行新端口
 
@@ -271,7 +271,7 @@ sudo timedatectl set-timezone Asia/Shanghai
 
 ![](https://s3.2731515.xyz/PicGo/20260611220956K1f3LY.webp)
 
->推荐 [Infini-Cloud](https://infini-cloud.net/en/index.html) ，注册免费 20 GB 空间
+> 推荐 [Infini-Cloud](https://infini-cloud.net/en/index.html) ，注册免费 20 GB 空间
 
 My Page 页面图中三个照填即可
 

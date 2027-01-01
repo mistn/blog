@@ -38,7 +38,7 @@ export async function GET() {
 
   const items = (
     await Promise.all(
-      sortedBlog.map(async (post) => {
+      sortedBlog.map(async post => {
         const { data } = post;
         const url = `${siteUrl}${getPath(post.id, post.filePath)}`;
         const pubDate = new Date(data.modDatetime ?? data.pubDatetime);

@@ -290,7 +290,8 @@ html.is-restoring-scroll [data-post-memory-scope="list"] {
 }
 
 /* 切主题期间让颜色瞬间同步；主题图标自身的形变保留。 */
-html.theme-switching *:not([data-theme-icon-anchor]):not([data-theme-icon-anchor] *) {
+html.theme-switching
+  *:not([data-theme-icon-anchor]):not([data-theme-icon-anchor] *) {
   transition-duration: 0s !important;
   transition-delay: 0s !important;
 }

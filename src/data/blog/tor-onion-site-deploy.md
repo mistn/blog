@@ -37,7 +37,7 @@ sudo apt-get update
 sudo apt-get install gcc libc6-dev libsodium-dev make autoconf git
 ```
 
-### 2.2 下载并编译 `mkp224o` 
+### 2.2 下载并编译 `mkp224o`
 
 ```bash
 git clone https://github.com/cathugger/mkp224o.git
@@ -76,6 +76,7 @@ pkill mkp224o #停止计算
 ### 2.5 提取私钥文件
 
 以我算出来的其中一个密钥为例：
+
 ```bash
 cd satou_keys/satou233smm2npk6qcrzm6jmhtr3jo5cmtirf7el3lbqa5skdx3mqmqd.onion #进入文件夹
 ```
@@ -104,9 +105,7 @@ mkdir -p /var/www/satou233          #这个放静态网站
 mkdir -p /var/lib/tor/satou233      #放私钥
 ```
 
-
 ![](https://s3.2731515.xyz/PicGo/20261028103741saQDZH.webp)
-
 
 ![](https://s3.2731515.xyz/PicGo/20261028110300rHu86z.webp)
 
@@ -115,7 +114,7 @@ mkdir -p /var/lib/tor/satou233      #放私钥
 ```bash
 chown -R debian-tor:debian-tor /var/lib/tor/satou233
 chmod 700 /var/lib/tor/satou233
-chmod 600 /var/lib/tor/satou233/hs_ed25519_secret_key 
+chmod 600 /var/lib/tor/satou233/hs_ed25519_secret_key
 ```
 
 ### 3.3 配置 tor 服务
@@ -155,7 +154,7 @@ server {
 }
 ```
 
-验证一下，没问题会显示 `syntax is ok` 
+验证一下，没问题会显示 `syntax is ok`
 
 ```bash
 nginx -t

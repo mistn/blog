@@ -31,47 +31,49 @@ const pageDescription = copy.pages.toolsDesc;
             id="monitor-status-bar"
             class="flex items-center gap-3 text-xs text-foreground/50"
           >
-            <span class="flex items-center gap-1.5"
-              ><span class="inline-block size-2 rounded-full bg-green-500"
-              ></span> UP</span
-            >
-            <span class="flex items-center gap-1.5"
-              ><span class="inline-block size-2 rounded-full bg-red-500"></span> DOWN</span
-            >
-            <span class="flex items-center gap-1.5"
-              ><span class="inline-block size-2 rounded-full bg-yellow-500"
-              ></span> ISSUES</span
-            >
+            <span class="flex items-center gap-1.5">
+              <span class="inline-block size-2 rounded-full bg-green-500"></span>{" "}
+              UP
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="inline-block size-2 rounded-full bg-red-500"></span>{" "}
+              DOWN
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="inline-block size-2 rounded-full bg-yellow-500"></span>{" "}
+              ISSUES
+            </span>
           </div>
         </div>
         <div id="monitor-grid" class="grid gap-3 sm:grid-cols-2">
-          <div
-            class="col-span-full flex items-center justify-center py-12 text-sm text-foreground/60"
-          >
+          <div class="col-span-full flex items-center justify-center py-12 text-sm text-foreground/60">
             <svg
               class="mr-2 size-5 animate-spin"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
-              ><circle
+            >
+              <circle
                 class="opacity-25"
                 cx="12"
                 cy="12"
                 r="10"
                 stroke="currentColor"
-                stroke-width="4"></circle><path
+                stroke-width="4"
+              ></circle>
+              <path
                 class="opacity-75"
                 fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg
-            >
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              ></path>
+            </svg>
             加载中...
           </div>
         </div>
         <p
           id="monitor-updated"
           class="mt-4 text-right text-xs text-foreground/60"
-        >
-        </p>
+        ></p>
       </section>
 
       <section class="mt-12">
@@ -90,14 +92,10 @@ const pageDescription = copy.pages.toolsDesc;
               loading="lazy"
             />
             <div class="flex min-w-0 flex-col justify-center">
-              <h3
-                class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4"
-              >
+              <h3 class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4">
                 服务器探针
               </h3>
-              <p
-                class="mt-1 line-clamp-1 text-xs leading-snug text-foreground/60"
-              >
+              <p class="mt-1 line-clamp-1 text-xs leading-snug text-foreground/60">
                 CPU / 内存 / 流量
               </p>
             </div>
@@ -115,14 +113,10 @@ const pageDescription = copy.pages.toolsDesc;
               loading="lazy"
             />
             <div class="flex min-w-0 flex-col justify-center">
-              <h3
-                class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4"
-              >
+              <h3 class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4">
                 壁纸站
               </h3>
-              <p
-                class="mt-1 line-clamp-1 text-xs leading-snug text-foreground/60"
-              >
+              <p class="mt-1 line-clamp-1 text-xs leading-snug text-foreground/60">
                 高质量动漫壁纸
               </p>
             </div>
@@ -140,14 +134,10 @@ const pageDescription = copy.pages.toolsDesc;
               loading="lazy"
             />
             <div class="flex min-w-0 flex-col justify-center">
-              <h3
-                class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4"
-              >
+              <h3 class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4">
                 临时邮箱
               </h3>
-              <p
-                class="mt-1 line-clamp-1 text-xs leading-snug text-foreground/60"
-              >
+              <p class="mt-1 line-clamp-1 text-xs leading-snug text-foreground/60">
                 一次性收件箱
               </p>
             </div>
@@ -165,14 +155,10 @@ const pageDescription = copy.pages.toolsDesc;
               loading="lazy"
             />
             <div class="flex min-w-0 flex-col justify-center">
-              <h3
-                class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4"
-              >
+              <h3 class="line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors duration-300 group-hover:underline group-hover:decoration-foreground/40 group-hover:underline-offset-4">
                 Binchoutan
               </h3>
-              <p
-                class="mt-1 line-clamp-1 text-xs leading-snug text-foreground/60"
-              >
+              <p class="mt-1 line-clamp-1 text-xs leading-snug text-foreground/60">
                 びんちょうタン
               </p>
             </div>

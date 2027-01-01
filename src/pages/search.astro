@@ -25,8 +25,7 @@ const tags = getUniqueTags(posts);
       class="mt-8"
       transition:persist
       data-backurl={backUrl}
-    >
-    </div>
+    ></div>
     <section
       id="pagefind-tags"
       class="mt-12 border-t border-border pt-7"
@@ -40,26 +39,23 @@ const tags = getUniqueTags(posts);
           >
             {copy.pages.tagsTitle}
           </h2>
-          <span
-            class="text-[0.7rem] font-medium tracking-[0.18em] text-foreground/60 uppercase"
-            >Tags</span
-          >
+          <span class="text-[0.7rem] font-medium tracking-[0.18em] text-foreground/60 uppercase">
+            Tags
+          </span>
         </div>
-        <span class="text-xs text-foreground/60 tabular-nums"
-          >共 {tags.length} 个</span
-        >
+        <span class="text-xs text-foreground/60 tabular-nums">
+          共 {tags.length} 个
+        </span>
       </div>
       <ul class="mt-4 flex flex-wrap gap-2">
-        {
-          tags.map(({ tag, tagName, count }) => (
-            <li>
-              <a href={localizePath(`/tags/${tag}/`, locale)} class="tag-chip">
-                <span>{tagName}</span>
-                <span class="tag-chip__count">{count}</span>
-              </a>
-            </li>
-          ))
-        }
+        {tags.map(({ tag, tagName, count }) => (
+          <li>
+            <a href={localizePath(`/tags/${tag}/`, locale)} class="tag-chip">
+              <span>{tagName}</span>
+              <span class="tag-chip__count">{count}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
   </Main>

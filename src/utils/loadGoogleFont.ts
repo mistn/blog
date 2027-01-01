@@ -65,10 +65,30 @@ async function loadGoogleFonts(
   Array<{ name: string; data: ArrayBuffer; weight: number; style: string }>
 > {
   const fontsConfig = [
-    { name: "IBM Plex Mono", font: "IBM+Plex+Mono", weight: 400, style: "normal" },
-    { name: "IBM Plex Mono", font: "IBM+Plex+Mono", weight: 700, style: "bold" },
-    { name: "Noto Sans SC", font: "Noto+Sans+SC", weight: 400, style: "normal" },
-    { name: "Noto Sans SC", font: "Noto+Sans+SC", weight: 700, style: "normal" },
+    {
+      name: "IBM Plex Mono",
+      font: "IBM+Plex+Mono",
+      weight: 400,
+      style: "normal",
+    },
+    {
+      name: "IBM Plex Mono",
+      font: "IBM+Plex+Mono",
+      weight: 700,
+      style: "bold",
+    },
+    {
+      name: "Noto Sans SC",
+      font: "Noto+Sans+SC",
+      weight: 400,
+      style: "normal",
+    },
+    {
+      name: "Noto Sans SC",
+      font: "Noto+Sans+SC",
+      weight: 700,
+      style: "normal",
+    },
   ];
 
   const fonts = await Promise.all(

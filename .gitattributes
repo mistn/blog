@@ -1,0 +1,9 @@
+# 统一使用 LF，避免 Windows checkout 后 Prettier 的 endOfLine 冲突
+* text=auto eol=lf
+
+*.avif binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.woff2 binary

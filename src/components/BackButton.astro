@@ -20,31 +20,26 @@ const {
 const copy = ui[locale];
 ---
 
-{
-  SITE.showBackButton && (
-    <div
-      transition:persist
+{SITE.showBackButton && (
+  <div
+    transition:persist
+    class:list={["flex items-center justify-start", { "app-layout": !inline }]}
+  >
+    <LinkButton
+      id="back-button"
+      href={localizePath("/", locale)}
       class:list={[
-        "flex items-center justify-start",
-        { "app-layout": !inline },
+        "focus-outline -ms-2 hover:text-foreground/75",
+        inline ? "mb-4" : "mt-8 mb-2",
+        className,
       ]}
+      {...attrs}
     >
-      <LinkButton
-        id="back-button"
-        href={localizePath("/", locale)}
-        class:list={[
-          "focus-outline -ms-2 hover:text-foreground/75",
-          inline ? "mb-4" : "mt-8 mb-2",
-          className,
-        ]}
-        {...attrs}
-      >
-        <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
-        <span>{copy.actions.goBack}</span>
-      </LinkButton>
-    </div>
-  )
-}
+      <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
+      <span>{copy.actions.goBack}</span>
+    </LinkButton>
+  </div>
+)}
 
 <script>
   /* Update Search Praam */

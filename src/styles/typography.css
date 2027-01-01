@@ -171,10 +171,6 @@
       margin: 0;
     }
 
-
-
-
-
     .katex-display {
       @apply overflow-x-auto py-2 text-foreground;
     }

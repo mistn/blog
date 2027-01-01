@@ -30,7 +30,9 @@ const { tag } = Astro.params;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const copy = ui[locale];
 const buildPageUrl = (n: number) =>
-  n === 1 ? localizePath(`/tags/${tag}`, locale) : localizePath(`/tags/${tag}/${n}`, locale);
+  n === 1
+    ? localizePath(`/tags/${tag}`, locale)
+    : localizePath(`/tags/${tag}/${n}`, locale);
 const pageTitle = `${copy.pages.tagTitle}${tagName}`;
 const pageDesc = `${copy.pages.tagDescPrefix}${tagName}${copy.pages.tagDescSuffix}`;
 ---
@@ -38,9 +40,16 @@ const pageDesc = `${copy.pages.tagDescPrefix}${tagName}${copy.pages.tagDescSuffi
 <Layout title={`${pageTitle} | ${SITE.title}`} description={pageDesc}>
   <Main pageTitle={pageTitle} pageDesc={pageDesc}>
     <ul>
-      {page.data.map(data => <Card {...data} {locale} />)}
+      {page.data.map(data => (
+        <Card {...data} {locale} />
+      ))}
     </ul>
   </Main>
 
-  <Pagination currentPage={page.currentPage} lastPage={page.lastPage} {buildPageUrl} {locale} />
+  <Pagination
+    currentPage={page.currentPage}
+    lastPage={page.lastPage}
+    {buildPageUrl}
+    {locale}
+  />
 </Layout>

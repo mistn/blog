@@ -10,7 +10,8 @@ type Props = {
   counter?: string;
 };
 
-const { pageKey, pageTitle, title, placeholder, noComment, counter } = Astro.props;
+const { pageKey, pageTitle, title, placeholder, noComment, counter } =
+  Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const copy = ui[locale];
 const heading = title ?? copy.actions.comments;

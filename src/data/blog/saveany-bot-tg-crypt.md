@@ -14,7 +14,7 @@ tags:
 description: SaveAny-Bot 配合 Rclone 与 OpenList，实现 Telegram 视频自动转存到加密云盘的完整教程。
 ---
 
->**[SaveAny-Bot](https://github.com/krau/SaveAny-Bot) 把 Telegram 上的文件转存到多种存储端**
+> **[SaveAny-Bot](https://github.com/krau/SaveAny-Bot) 把 Telegram 上的文件转存到多种存储端**
 
 ## 1. SaveAny-Bot 特性
 
@@ -30,21 +30,23 @@ description: SaveAny-Bot 配合 Rclone 与 OpenList，实现 Telegram 视频自�
 - 集成 Aria2, 支持直链/磁力下载和转存
 - 使用 js 编写解析器插件以转存任意网站的文件
 - 存储端支持:
-    - Alist
-    - S3
-    - WebDAV
-    - 本地磁盘
-    - Rclone
-    - Telegram (重传回指定聊天)
+  - Alist
+  - S3
+  - WebDAV
+  - 本地磁盘
+  - Rclone
+  - Telegram (重传回指定聊天)
 
 ## 2. Rclone 安装
 
 一键安装
+
 ```bash
 curl https://rclone.org/install.sh | sudo bash
 ```
 
 Docker 部署
+
 ```bash
 docker run -d --name rclone --restart=always \
   -v /path/to/config:/config/rclone \
@@ -53,11 +55,13 @@ docker run -d --name rclone --restart=always \
 ```
 
 验证版本
+
 ```bash
 rclone --version
 ```
 
 配置命令
+
 ```bash
 rclone config
 ```
@@ -81,6 +85,7 @@ rclone config
 ### 4.1 配置 OneDrive
 
 打开 Termius
+
 ```bash
 rclone config
 ```
@@ -96,6 +101,7 @@ rclone config
 - `Use web browser to automatically authenticate rclone with remote?` 按 `n`
 
 本地终端运行
+
 ```bash
 rclone authorize "onedrive"
 ```
@@ -120,7 +126,6 @@ rclone config
 - `Edit advanced config?` 按 `n`
 - `Keep this "tg_crypt" remote` 按 `y`
 
-
 创建测试文件看是否连通
 
 ```bash
@@ -144,6 +149,7 @@ echo "Hello, perfect match!" > /root/newtest.txt && rclone copy /root/newtest.tx
 路径 `/opt/1panel/docker/compose/saveany-bot`
 
 创建文件 `config.toml` 并填入以下内容:
+
 ```toml
 lang = "zh"
 
@@ -155,11 +161,11 @@ name = "tg_crypt"
 type = "alist"  # 保持 alist 驱动不变
 enable = true
 # 填写你 VPS 的公网 IP 和 OpenList 端口
-url = "http://127.0.0.1:5244" 
+url = "http://127.0.0.1:5244"
 # 填写你的 OpenList 管理后台 Token
-token = "" 
+token = ""
 # 对应加密盘的挂载路径
-base_path = "/tg" 
+base_path = "/tg"
 
 [[users]]
 id = 112233 # 你的纯数字 ID
@@ -170,7 +176,7 @@ blacklist = false
 ## 6. 创建编排
 
 ```yaml
-version: '3.8'
+version: "3.8"
 services:
   saveany-bot:
     image: ghcr.io/krau/saveany-bot:latest
@@ -184,7 +190,7 @@ services:
 
 ## 7. Telegram 自动设置
 
->设置自动存储规则实现转发文件自动转存到  OneDrive 加密盘
+> 设置自动存储规则实现转发文件自动转存到 OneDrive 加密盘
 
 - `/start` 开始使用
 - `/silent` 切换静默模式
@@ -193,20 +199,25 @@ services:
 - `/rule switch` 开启规则模式
 
 - 视频自动保存到 /tg/video 文件夹
+
 ```text
 /rule add FILENAME-REGEX (?i)\.(mp4|mkv|ts|avi|flv|mov|wmv)$ tg_crypt /tg/video
 ```
 
 - 图片自动保存到 /tg/image 文件夹
+
 ```text
 /rule add FILENAME-REGEX (?i)\.(png|jpg|jpeg|gif|webp|bmp)$ tg_crypt /tg/image
 ```
 
 - 文档自动保存到 /tg/document 文件夹
+
 ```text
 rule add FILENAME-REGEX (?i)\.(txt|pdf|doc|docx|xls|xlsx|ppt|pptx)$ tg_crypt /tg/document
 ```
+
 - 命名规则
+
 ```text
 /fnametmpl {{.msgdate}}_{{.origname}}
 ```
@@ -215,4 +226,3 @@ rule add FILENAME-REGEX (?i)\.(txt|pdf|doc|docx|xls|xlsx|ppt|pptx)$ tg_crypt /tg
 
 - 1. [Github主页](https://github.com/krau/SaveAny-Bot/tree/main)
 - 2. [官方文档](https://sabot.unv.app/)
-

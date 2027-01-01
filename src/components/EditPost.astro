@@ -24,19 +24,17 @@ const showEditPost =
   SITE.editPost.enabled && !hideEditPost && href.trim() !== "";
 ---
 
-{
-  showEditPost && (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      class:list={[
-        "flex justify-baseline gap-1.5 opacity-80 hover:underline hover:decoration-foreground/40 hover:underline-offset-4",
-        className,
-      ]}
-    >
-      <IconEdit class="inline-block" />
-      <span>{copy.actions.editPage}</span>
-    </a>
-  )
-}
+{showEditPost && (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[
+      "flex justify-baseline gap-1.5 opacity-80 hover:underline hover:decoration-foreground/40 hover:underline-offset-4",
+      className,
+    ]}
+  >
+    <IconEdit class="inline-block" />
+    <span>{copy.actions.editPage}</span>
+  </a>
+)}

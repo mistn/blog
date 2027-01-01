@@ -3,7 +3,9 @@ import { SITE } from "@/config";
 import loadGoogleFonts from "../loadGoogleFont";
 
 function addCnEnSpace(text) {
-  return text.replace(/([\u4e00-\u9fff])([a-zA-Z0-9])/g, "$1 $2").replace(/([a-zA-Z0-9])([\u4e00-\u9fff])/g, "$1 $2");
+  return text
+    .replace(/([\u4e00-\u9fff])([a-zA-Z0-9])/g, "$1 $2")
+    .replace(/([a-zA-Z0-9])([\u4e00-\u9fff])/g, "$1 $2");
 }
 
 function formatDate(date) {
@@ -19,7 +21,8 @@ function formatDate(date) {
 export default async post => {
   const title = addCnEnSpace(post.data.title);
   const pubDate = formatDate(post.data.pubDatetime);
-  const bottomRight = pubDate ?? SITE.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const bottomRight =
+    pubDate ?? SITE.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return satori(
     {

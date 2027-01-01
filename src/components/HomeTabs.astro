@@ -15,17 +15,15 @@ const navItems = getNavItems();
   aria-label={copy.nav.menu}
   class="flex min-w-0 items-center gap-x-5 text-[15px] leading-6 whitespace-nowrap sm:gap-x-6"
 >
-  {
-    navItems.map(item => (
-      <a
-        href={getHref(item.path)}
-        aria-current={isActive(item.path) ? "page" : undefined}
-        class="home-tab"
-      >
-        {copy.nav[item.labelKey]}
-      </a>
-    ))
-  }
+  {navItems.map(item => (
+    <a
+      href={getHref(item.path)}
+      aria-current={isActive(item.path) ? "page" : undefined}
+      class="home-tab"
+    >
+      {copy.nav[item.labelKey]}
+    </a>
+  ))}
 </nav>
 
 <style>

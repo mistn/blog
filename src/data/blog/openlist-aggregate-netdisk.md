@@ -24,9 +24,9 @@ description: OpenList 部署与聚合网盘教程，包含 1Panel 安装、反�
 推荐 [Termius](https://termius.com/index.html) 客户端
 
 1. Keychain 导入私钥文件
-![](https://s3.2731515.xyz/PicGo/20260403102941066qfk.webp)
+   ![](https://s3.2731515.xyz/PicGo/20260403102941066qfk.webp)
 2. NEW HOST 添加导入的私钥连接即可
-![](https://s3.2731515.xyz/PicGo/20260403103105FW6wBA.webp)
+   ![](https://s3.2731515.xyz/PicGo/20260403103105FW6wBA.webp)
 
 ## 2. 安装
 
@@ -43,7 +43,7 @@ bash -c "$(curl -sSL https://resource.fit2cloud.com/1panel/package/v2/quick_star
 登录面板
 
 - 应用商店直接安装 Openlist 即可
-![](https://s3.2731515.xyz/PicGo/20260403101732ahN8Q0.webp)
+  ![](https://s3.2731515.xyz/PicGo/20260403101732ahN8Q0.webp)
 
 ### 2.2 Docker 安装
 
@@ -62,9 +62,9 @@ bash -c "$(curl -sSL https://resource.fit2cloud.com/1panel/package/v2/quick_star
 ### 3.1 内部设置
 
 - 可以修改密码和用户名
-![](https://s3.2731515.xyz/PicGo/20260403104350IL6PxB.webp)
+  ![](https://s3.2731515.xyz/PicGo/20260403104350IL6PxB.webp)
 - [用户] -> [编辑] 按需修改权限
-![](https://s3.2731515.xyz/PicGo/202604031047081iqCXP.webp)
+  ![](https://s3.2731515.xyz/PicGo/202604031047081iqCXP.webp)
 
 ### 3.2 添加存储
 
@@ -75,7 +75,7 @@ bash -c "$(curl -sSL https://resource.fit2cloud.com/1panel/package/v2/quick_star
 - 参考我之前文章的 [R2 配置](/posts/obsidian-sync/#03-cloudflare-r2-%E5%9B%BE%E5%BA%8A%E9%85%8D%E7%BD%AE)选择存储桶，端点，地区，访问密钥ID，访问密钥
 - **自定义主机**可以选择自己绑定在 R2 的域名
 - 其余默认即可
-挂载成功点击首页即可
+  挂载成功点击首页即可
 
 #### 3.2.2 加密盘
 

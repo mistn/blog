@@ -13,6 +13,14 @@ export default [
       },
     },
   },
-  { rules: { "no-console": "error", "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }] } },
+  {
+    rules: {
+      "no-console": "error",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_" },
+      ],
+    },
+  },
   { ignores: ["dist/**", ".vercel/**", ".astro/**", "public/pagefind/**"] },
 ];

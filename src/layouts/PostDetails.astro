@@ -12,12 +12,7 @@ import getSortedPosts from "@/utils/getSortedPosts";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import { SITE } from "@/config";
-import {
-  getLocaleFromPath,
-  localizePath,
-  ui,
-  type Locale,
-} from "@/i18n";
+import { getLocaleFromPath, localizePath, ui, type Locale } from "@/i18n";
 import { transformTabs } from "@/utils/tabsPreprocessor";
 import { marked } from "marked";
 
@@ -112,7 +107,11 @@ const nextPost =
 
 <Layout {...layoutProps}>
   {hasMath && (
-    <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+    <link
+      slot="head"
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+    />
   )}
   <SiteTopbar />
   <main
@@ -154,8 +153,10 @@ const nextPost =
                   class:list={[
                     "max-sm:hidden",
                     { hidden: !SITE.editPost.enabled || hideEditPost },
-                  ]}>|</span
+                  ]}
                 >
+                  |
+                </span>
                 <EditPost
                   {hideEditPost}
                   {post}
@@ -171,11 +172,7 @@ const nextPost =
                 data-article-enter-type="content"
                 class="app-prose mt-10 w-full max-w-3xl mx-auto"
               >
-                {hasTabs ? (
-                  <div set:html={tabHtml} />
-                ) : (
-                  Content && <Content />
-                )}
+                {hasTabs ? <div set:html={tabHtml} /> : Content && <Content />}
               </div>
 
               <div
@@ -197,7 +194,14 @@ const nextPost =
 
               <div class="mt-10 text-xs text-foreground/60 leading-relaxed">
                 {copy.actions.licenseNote}{" "}
-                <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="underline decoration-dashed underline-offset-2 hover:text-foreground/75">CC BY-NC-SA 4.0</a>
+                <a
+                  href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline decoration-dashed underline-offset-2 hover:text-foreground/75"
+                >
+                  CC BY-NC-SA 4.0
+                </a>
                 {copy.actions.licenseNoteSuffix}
               </div>
 
@@ -207,52 +211,80 @@ const nextPost =
                 style="--article-enter-delay: 112ms;"
                 class="mt-10 flex flex-col gap-3 sm:flex-row"
               >
-                {
-                  prevPost && (
-                    <a
-                      href={localizePath(
-                        getPath(prevPost.id, prevPost.filePath),
-                        locale
-                      )}
-                      class="group flex flex-1 items-center gap-1.5 text-base text-foreground/60 no-underline transition-colors duration-300 hover:text-foreground/80"
-                    >
-                      <span class="inline-flex items-center">
-                        <span class="w-0 group-hover:w-[0.55em] transition-all duration-300 overflow-hidden inline-flex items-center">
-                          <svg class="shrink-0 w-[0.55em]" viewBox="0 0 12 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 18l-6-6 6-6"/>
-                          </svg>
-                        </span>
-                        <svg class="shrink-0 w-[0.55em]" viewBox="0 0 12 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M9 18l-6-6 6-6"/>
+                {prevPost && (
+                  <a
+                    href={localizePath(
+                      getPath(prevPost.id, prevPost.filePath),
+                      locale
+                    )}
+                    class="group flex flex-1 items-center gap-1.5 text-base text-foreground/60 no-underline transition-colors duration-300 hover:text-foreground/80"
+                  >
+                    <span class="inline-flex items-center">
+                      <span class="w-0 group-hover:w-[0.55em] transition-all duration-300 overflow-hidden inline-flex items-center">
+                        <svg
+                          class="shrink-0 w-[0.55em]"
+                          viewBox="0 0 12 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M9 18l-6-6 6-6" />
                         </svg>
                       </span>
-                      <span class="line-clamp-1">{prevPost.title}</span>
-                    </a>
-                  )
-                }
-                {
-                  nextPost && (
-                    <a
-                      href={localizePath(
-                        getPath(nextPost.id, nextPost.filePath),
-                        locale
-                      )}
-                      class="group flex flex-1 items-center justify-end gap-1.5 text-base text-foreground/60 no-underline transition-colors duration-300 hover:text-foreground/80"
-                    >
-                      <span class="line-clamp-1">{nextPost.title}</span>
-                      <span class="inline-flex items-center">
-                        <svg class="shrink-0 w-[0.55em]" viewBox="0 0 12 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M3 6l6 6-6 6"/>
+                      <svg
+                        class="shrink-0 w-[0.55em]"
+                        viewBox="0 0 12 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M9 18l-6-6 6-6" />
+                      </svg>
+                    </span>
+                    <span class="line-clamp-1">{prevPost.title}</span>
+                  </a>
+                )}
+                {nextPost && (
+                  <a
+                    href={localizePath(
+                      getPath(nextPost.id, nextPost.filePath),
+                      locale
+                    )}
+                    class="group flex flex-1 items-center justify-end gap-1.5 text-base text-foreground/60 no-underline transition-colors duration-300 hover:text-foreground/80"
+                  >
+                    <span class="line-clamp-1">{nextPost.title}</span>
+                    <span class="inline-flex items-center">
+                      <svg
+                        class="shrink-0 w-[0.55em]"
+                        viewBox="0 0 12 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3 6l6 6-6 6" />
+                      </svg>
+                      <span class="w-0 group-hover:w-[0.55em] transition-all duration-300 overflow-hidden inline-flex items-center">
+                        <svg
+                          class="shrink-0 w-[0.55em]"
+                          viewBox="0 0 12 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M3 6l6 6-6 6" />
                         </svg>
-                        <span class="w-0 group-hover:w-[0.55em] transition-all duration-300 overflow-hidden inline-flex items-center">
-                          <svg class="shrink-0 w-[0.55em]" viewBox="0 0 12 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 6l6 6-6 6"/>
-                          </svg>
-                        </span>
                       </span>
-                    </a>
-                  )
-                }
+                    </span>
+                  </a>
+                )}
               </div>
 
               <ArtalkComments
@@ -268,60 +300,61 @@ const nextPost =
   <TableOfContents slot="floating" {headings} {locale} />
 </Layout>
 
-{hasTabs && (
-  <script is:inline data-astro-rerun>
-    (function () {
-      const style = document.getElementById("tabs-inline-style");
-      if (!style) {
-        const s = document.createElement("style");
-        s.id = "tabs-inline-style";
-        s.textContent = 'my-tabs{display:block;margin:1.5em 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}my-tabs .tabs-nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border);background:var(--muted)}my-tabs .tabs-label{cursor:pointer;padding:.6em 1.05em;font-size:.92rem;font-weight:500;line-height:1.4;color:color-mix(in srgb,var(--foreground) 60%,transparent);background:none;border:none;outline:none;font-family:inherit;transition:color .15s,background-color .15s}my-tabs .tabs-label:hover{color:var(--foreground);background:color-mix(in srgb,var(--background) 50%,transparent)}my-tabs .tabs-label.active{color:var(--foreground);background:var(--background);box-shadow:inset 0 -2px 0 var(--foreground)}my-tab{display:none;padding:1em 1.15em}my-tab.active{display:block}my-tab>:first-child{margin-top:0}my-tab>:last-child{margin-bottom:0}my-tab .code-block-frame>.code-block-header{display:none}my-tab .code-block-frame{border-radius:0;border:none;margin:0}my-tab .code-block-frame .astro-code{border-radius:.75rem}my-tab .code-block-frame::after{display:none}';
-        document.head.appendChild(s);
-      }
+{hasTabs && <script is:inline data-astro-rerun>
+  (function () {
+    const style = document.getElementById("tabs-inline-style");
+    if (!style) {
+      const s = document.createElement("style");
+      s.id = "tabs-inline-style";
+      s.textContent =
+        "my-tabs{display:block;margin:1.5em 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}my-tabs .tabs-nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border);background:var(--muted)}my-tabs .tabs-label{cursor:pointer;padding:.6em 1.05em;font-size:.92rem;font-weight:500;line-height:1.4;color:color-mix(in srgb,var(--foreground) 60%,transparent);background:none;border:none;outline:none;font-family:inherit;transition:color .15s,background-color .15s}my-tabs .tabs-label:hover{color:var(--foreground);background:color-mix(in srgb,var(--background) 50%,transparent)}my-tabs .tabs-label.active{color:var(--foreground);background:var(--background);box-shadow:inset 0 -2px 0 var(--foreground)}my-tab{display:none;padding:1em 1.15em}my-tab.active{display:block}my-tab>:first-child{margin-top:0}my-tab>:last-child{margin-bottom:0}my-tab .code-block-frame>.code-block-header{display:none}my-tab .code-block-frame{border-radius:0;border:none;margin:0}my-tab .code-block-frame .astro-code{border-radius:.75rem}my-tab .code-block-frame::after{display:none}";
+      document.head.appendChild(s);
+    }
 
-      if (customElements.get("my-tabs")) {
-        document.querySelectorAll("my-tabs").forEach(el => {
-          const nav = el.querySelector(":scope > .tabs-nav");
-          if (nav) nav.remove();
-        });
-      } else {
-        class MyTabs extends HTMLElement {
-          connectedCallback() {
-            const old = this.querySelector(":scope > .tabs-nav");
-            if (old) old.remove();
-            const items = Array.from(this.querySelectorAll(":scope > my-tab"));
-            const nav = document.createElement("div");
-            nav.className = "tabs-nav";
-            items.forEach((item, i) => {
-              const label = item.getAttribute("title") || `Tab ${i + 1}`;
-              const btn = document.createElement("button");
-              btn.className = "tabs-label";
-              btn.textContent = label;
-              btn.addEventListener("click", () => {
-                const it = this.querySelectorAll(":scope > my-tab");
-                const lb = this.querySelectorAll(":scope > .tabs-nav > .tabs-label");
-                it.forEach((el, j) => el.classList.toggle("active", j === i));
-                lb.forEach((el, j) => el.classList.toggle("active", j === i));
-              });
-              if (i === 0) btn.classList.add("active");
-              nav.appendChild(btn);
-            });
-            this.prepend(nav);
-            if (items.length > 0) items[0].classList.add("active");
-          }
-        }
-        customElements.define("my-tabs", MyTabs);
-        customElements.define("my-tab", class extends HTMLElement {});
-      }
-
+    if (customElements.get("my-tabs")) {
       document.querySelectorAll("my-tabs").forEach(el => {
-        if (!el.querySelector(":scope > .tabs-nav")) {
-          el.connectedCallback?.();
-        }
+        const nav = el.querySelector(":scope > .tabs-nav");
+        if (nav) nav.remove();
       });
-    })();
-  </script>
-)}
+    } else {
+      class MyTabs extends HTMLElement {
+        connectedCallback() {
+          const old = this.querySelector(":scope > .tabs-nav");
+          if (old) old.remove();
+          const items = Array.from(this.querySelectorAll(":scope > my-tab"));
+          const nav = document.createElement("div");
+          nav.className = "tabs-nav";
+          items.forEach((item, i) => {
+            const label = item.getAttribute("title") || `Tab ${i + 1}`;
+            const btn = document.createElement("button");
+            btn.className = "tabs-label";
+            btn.textContent = label;
+            btn.addEventListener("click", () => {
+              const it = this.querySelectorAll(":scope > my-tab");
+              const lb = this.querySelectorAll(
+                ":scope > .tabs-nav > .tabs-label"
+              );
+              it.forEach((el, j) => el.classList.toggle("active", j === i));
+              lb.forEach((el, j) => el.classList.toggle("active", j === i));
+            });
+            if (i === 0) btn.classList.add("active");
+            nav.appendChild(btn);
+          });
+          this.prepend(nav);
+          if (items.length > 0) items[0].classList.add("active");
+        }
+      }
+      customElements.define("my-tabs", MyTabs);
+      customElements.define("my-tab", class extends HTMLElement {});
+    }
+
+    document.querySelectorAll("my-tabs").forEach(el => {
+      if (!el.querySelector(":scope > .tabs-nav")) {
+        el.connectedCallback?.();
+      }
+    });
+  })();
+</script>}
 
 <script is:inline data-astro-rerun>
   function runArticleEnterAnimation() {
@@ -371,41 +404,41 @@ const nextPost =
 </script>
 
 <script>
-import PhotoSwipeLightbox from "photoswipe/lightbox";
-import "photoswipe/dist/photoswipe.css";
+  import PhotoSwipeLightbox from "photoswipe/lightbox";
+  import "photoswipe/dist/photoswipe.css";
 
-function initPhotoSwipe() {
-  if (window.__pswpLightbox) {
-    window.__pswpLightbox.destroy();
-    window.__pswpLightbox = null;
+  function initPhotoSwipe() {
+    if (window.__pswpLightbox) {
+      window.__pswpLightbox.destroy();
+      window.__pswpLightbox = null;
+    }
+
+    const article = document.getElementById("article");
+    if (!article) return;
+    const images = article.querySelectorAll("img[src]");
+    if (images.length === 0) return;
+
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: "#article",
+      children: "img",
+      pswpModule: () => import("photoswipe"),
+    });
+
+    lightbox.addFilter("itemData", (itemData, _index) => {
+      const img = itemData.element as HTMLImageElement | undefined;
+      if (img) {
+        itemData.src = img.currentSrc || img.src;
+        itemData.width = img.naturalWidth || 0;
+        itemData.height = img.naturalHeight || 0;
+        itemData.alt = img.alt;
+      }
+      return itemData;
+    });
+
+    lightbox.init();
+    window.__pswpLightbox = lightbox;
   }
 
-  const article = document.getElementById("article");
-  if (!article) return;
-  const images = article.querySelectorAll("img[src]");
-  if (images.length === 0) return;
-
-  const lightbox = new PhotoSwipeLightbox({
-    gallery: "#article",
-    children: "img",
-    pswpModule: () => import("photoswipe"),
-  });
-
-  lightbox.addFilter("itemData", (itemData, _index) => {
-    const img = itemData.element as HTMLImageElement | undefined;
-    if (img) {
-      itemData.src = img.currentSrc || img.src;
-      itemData.width = img.naturalWidth || 0;
-      itemData.height = img.naturalHeight || 0;
-      itemData.alt = img.alt;
-    }
-    return itemData;
-  });
-
-  lightbox.init();
-  window.__pswpLightbox = lightbox;
-}
-
-document.addEventListener("astro:page-load", initPhotoSwipe);
-initPhotoSwipe();
+  document.addEventListener("astro:page-load", initPhotoSwipe);
+  initPhotoSwipe();
 </script>
