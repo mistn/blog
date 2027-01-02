@@ -88,7 +88,7 @@ export const ui = {
       nextPage: "下一页",
       previousPageLabel: "前往上一页",
       nextPageLabel: "前往下一页",
-      tocTitle: "文章目录",
+      tocTitle: "目录",
       tocToggle: "打开文章目录",
       tocClose: "关闭文章目录",
       commentPlaceholder: "写点什么吧...",

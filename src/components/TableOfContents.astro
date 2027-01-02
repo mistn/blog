@@ -29,48 +29,33 @@ const closeLabel = copy.actions.tocClose;
 ---
 
 {tocHeadings.length > 0 && (
-  <div
-    id="toc-drawer"
-    data-toc-root
-    data-open="false"
-    class="pointer-events-none"
-  >
+  <>
+    <!-- 桌面端：贴正文右侧常驻，不占版心。h4 由脚本只展开当前分支。 -->
     <aside
-      aria-labelledby="toc-drawer-title"
-      data-toc-panel
-      class="pointer-events-none fixed inset-x-3 bottom-20 flex max-h-[min(28rem,72svh)] translate-y-3 flex-col rounded-md border border-border/70 bg-background/96 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] opacity-0 shadow-[0_18px_48px_rgba(15,23,42,0.16)] backdrop-blur-xl transition duration-200 ease-out sm:inset-x-auto sm:end-5 sm:bottom-28 sm:max-h-[min(30rem,62vh)] sm:w-[min(20rem,calc(100vw-2.5rem))] sm:translate-y-2 sm:pb-4"
+      data-toc-rail
+      class="pointer-events-auto fixed top-36 left-[calc(50%+25.5rem)] hidden w-48 xl:block"
     >
-      <div class="flex items-center justify-between gap-3">
-        <h2 id="toc-drawer-title" class="text-lg font-medium">
-          {title}
-        </h2>
-        <button
-          type="button"
-          data-toc-close
-          aria-label={closeLabel}
-          title={closeLabel}
-          class="flex items-center justify-center p-2 text-foreground/60 transition-colors hover:text-foreground"
-        >
-          <IconX class="size-4" />
-        </button>
-      </div>
-
+      <p class="ps-4 mb-3 text-[0.72rem] font-medium tracking-[0.3em] text-foreground/45">
+        {title}
+      </p>
       <nav
-        data-toc-nav
-        class="mt-4 min-h-0 overflow-y-auto pe-1"
+        data-toc-rail-nav
+        class="toc-rail-nav relative max-h-[calc(100svh-16.25rem)] overflow-y-auto border-s border-border/50 ps-4 pe-1"
         aria-label={title}
       >
-        <ol class="space-y-1">
+        <span data-toc-rail-marker aria-hidden="true"></span>
+        <ol class="space-y-0.5 pb-2">
           {tocHeadings.map(heading => (
-            <li>
+            <li data-depth={heading.depth} hidden={heading.depth === 4}>
               <a
                 href={`#${heading.slug}`}
                 data-toc-link={heading.slug}
+                data-toc-depth={heading.depth}
                 class:list={[
-                  "block rounded px-2 py-2 text-sm leading-6 text-foreground/70 transition hover:bg-muted/70 hover:text-foreground sm:py-1.5",
+                  "block py-1 text-sm leading-6 text-foreground/60 no-underline transition-[color,translate] duration-150 hover:translate-x-0.5 hover:text-foreground/85",
                   {
-                    "ms-3": heading.depth === 3,
-                    "ms-6 text-xs": heading.depth === 4,
+                    "ps-3": heading.depth === 3,
+                    "ps-6 text-[0.82rem]": heading.depth === 4,
                   },
                 ]}
               >
@@ -82,45 +67,187 @@ const closeLabel = copy.actions.tocClose;
       </nav>
     </aside>
 
-    <div class="pointer-events-auto">
-      <button
-        type="button"
-        data-toc-toggle
-        aria-expanded="false"
-        aria-controls="toc-drawer"
-        aria-label={toggleLabel}
-        title={title}
-        class="flex size-11 items-center justify-center rounded-full border border-border bg-background/80 text-foreground/70 shadow-lg backdrop-blur-md transition hover:text-foreground hover:shadow-xl"
+    <!-- 移动端 / 窄屏：保持原来的浮动按钮 + 抽屉 -->
+    <div
+      id="toc-drawer"
+      data-toc-root
+      data-open="false"
+      class="pointer-events-none xl:hidden"
+    >
+      <aside
+        aria-labelledby="toc-drawer-title"
+        data-toc-panel
+        inert
+        class="pointer-events-none fixed inset-x-3 bottom-20 flex max-h-[min(28rem,72svh)] translate-y-3 flex-col rounded-md border border-border/70 bg-background/96 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] opacity-0 shadow-[0_18px_48px_rgba(15,23,42,0.16)] backdrop-blur-xl transition duration-200 ease-out sm:inset-x-auto sm:end-5 sm:bottom-28 sm:max-h-[min(30rem,62vh)] sm:w-[min(20rem,calc(100vw-2.5rem))] sm:translate-y-2 sm:pb-4"
       >
-        <IconListTree class="size-5 transition group-hover:scale-105" />
-      </button>
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="toc-drawer-title" class="text-lg font-medium">
+            {title}
+          </h2>
+          <button
+            type="button"
+            data-toc-close
+            aria-label={closeLabel}
+            title={closeLabel}
+            class="flex items-center justify-center p-2 text-foreground/60 transition-colors hover:text-foreground"
+          >
+            <IconX class="size-4" />
+          </button>
+        </div>
+
+        <nav
+          data-toc-nav
+          class="mt-4 min-h-0 overflow-y-auto pe-1"
+          aria-label={title}
+        >
+          <ol class="space-y-1">
+            {tocHeadings.map(heading => (
+              <li>
+                <a
+                  href={`#${heading.slug}`}
+                  data-toc-link={heading.slug}
+                  class:list={[
+                    "block rounded px-2 py-2 text-sm leading-6 text-foreground/70 transition hover:bg-muted/70 hover:text-foreground sm:py-1.5",
+                    {
+                      "ms-3": heading.depth === 3,
+                      "ms-6 text-xs": heading.depth === 4,
+                    },
+                  ]}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="pointer-events-auto">
+        <button
+          type="button"
+          data-toc-toggle
+          aria-expanded="false"
+          aria-controls="toc-drawer"
+          aria-label={toggleLabel}
+          title={title}
+          class="flex size-11 items-center justify-center rounded-full border border-border bg-background/80 text-foreground/70 shadow-lg backdrop-blur-md transition hover:text-foreground hover:shadow-xl"
+        >
+          <IconListTree class="size-5 transition group-hover:scale-105" />
+        </button>
+      </div>
     </div>
-  </div>
+  </>
 )}
 
 <script is:inline data-astro-rerun>
-  function initTableOfContents() {
-    const root = document.querySelector("[data-toc-root]");
-    if (!root) return;
+  (function () {
+    // 换页时先撤掉上一页的 document 级监听，避免越叠越多。
+    if (window.__tocController) {
+      window.__tocController.destroy();
+      window.__tocController = null;
+    }
 
-    const toggle = root.querySelector("[data-toc-toggle]");
-    const close = root.querySelector("[data-toc-close]");
-    const panel = root.querySelector("[data-toc-panel]");
-    const nav = root.querySelector("[data-toc-nav]");
-    const links = Array.from(root.querySelectorAll("[data-toc-link]"));
-    const targets = links
-      .map(link => {
-        const id = link.getAttribute("data-toc-link");
-        return id ? document.getElementById(id) : null;
-      })
+    const drawerRoot = document.querySelector("[data-toc-root]");
+    const rail = document.querySelector("[data-toc-rail]");
+    if (!drawerRoot && !rail) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const drawer = drawerRoot
+      ? {
+          root: drawerRoot,
+          toggle: drawerRoot.querySelector("[data-toc-toggle]"),
+          close: drawerRoot.querySelector("[data-toc-close]"),
+          panel: drawerRoot.querySelector("[data-toc-panel]"),
+          nav: drawerRoot.querySelector("[data-toc-nav]"),
+          links: Array.from(drawerRoot.querySelectorAll("[data-toc-link]")),
+        }
+      : null;
+
+    const railLinks = rail
+      ? Array.from(rail.querySelectorAll("[data-toc-link]"))
+      : [];
+    const railNav = rail ? rail.querySelector("[data-toc-rail-nav]") : null;
+    const railMarker = rail
+      ? rail.querySelector("[data-toc-rail-marker]")
+      : null;
+
+    // 两套目录共用一套滚动位置判断；以抽屉条目为准（它包含全部标题）。
+    const sourceLinks = drawer ? drawer.links : railLinks;
+    const targets = sourceLinks
+      .map(link => document.getElementById(link.getAttribute("data-toc-link")))
       .filter(Boolean);
 
-    if (!toggle || !close || !panel || !nav) return;
+    const linkEntries = [
+      ...(drawer ? drawer.links.map(link => ({ link, drawer: true })) : []),
+      ...railLinks.map(link => ({ link, drawer: false })),
+    ];
 
-    let activeId = null;
+    // 给 h4 找最近的 h3（没有 h3 就挂到 h2），用来只展开当前分支。
+    const railItems = [];
+    let lastH2 = null;
+    let lastH3 = null;
+    for (const link of railLinks) {
+      const depth = Number(link.dataset.tocDepth || 2);
+      const item = {
+        link,
+        li: link.closest("li"),
+        depth,
+        key: link.getAttribute("data-toc-link"),
+        parentKey: null,
+      };
+      if (depth === 2) {
+        lastH2 = item;
+        lastH3 = null;
+      } else if (depth === 3) {
+        lastH3 = item;
+      } else if (depth === 4) {
+        item.parentKey = (lastH3 || lastH2)?.key ?? null;
+      }
+      railItems.push(item);
+    }
 
-    function scrollLinkIntoView(link) {
-      const navRect = nav.getBoundingClientRect();
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const scrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+
+    let activeKey = null;
+
+    function setOpen(isOpen) {
+      if (!drawer || !drawer.toggle || !drawer.panel) return;
+      drawer.root.dataset.open = String(isOpen);
+      drawer.toggle.setAttribute("aria-expanded", String(isOpen));
+      drawer.root.classList.toggle("pointer-events-auto", isOpen);
+      drawer.root.classList.toggle("pointer-events-none", !isOpen);
+      drawer.panel.classList.toggle("pointer-events-auto", isOpen);
+      drawer.panel.classList.toggle("pointer-events-none", !isOpen);
+      drawer.panel.classList.toggle("translate-y-0", isOpen);
+      drawer.panel.classList.toggle("translate-y-3", !isOpen);
+      drawer.panel.classList.toggle("sm:translate-y-2", !isOpen);
+      drawer.panel.classList.toggle("opacity-100", isOpen);
+      drawer.panel.classList.toggle("opacity-0", !isOpen);
+      drawer.panel.inert = !isOpen;
+
+      if (isOpen) {
+        window.requestAnimationFrame(() =>
+          updateActiveLink({ scrollDrawer: true })
+        );
+      }
+    }
+
+    function closeAndReturnFocus() {
+      const hadFocus = drawer.panel.contains(document.activeElement);
+      setOpen(false);
+      if (hadFocus && drawer.toggle) {
+        drawer.toggle.focus({ preventScroll: true });
+      }
+    }
+
+    function scrollDrawerLinkIntoView(link) {
+      if (!drawer || !drawer.nav) return;
+      const navRect = drawer.nav.getBoundingClientRect();
       const linkRect = link.getBoundingClientRect();
       const isAbove = linkRect.top < navRect.top;
       const isBelow = linkRect.bottom > navRect.bottom;
@@ -129,101 +256,265 @@ const closeLabel = copy.actions.tocClose;
 
       link.scrollIntoView({
         block: "nearest",
-        behavior: "smooth",
+        behavior: scrollBehavior,
       });
     }
 
-    function setOpen(isOpen) {
-      root.dataset.open = String(isOpen);
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      root.classList.toggle("pointer-events-auto", isOpen);
-      root.classList.toggle("pointer-events-none", !isOpen);
-      panel.classList.toggle("pointer-events-auto", isOpen);
-      panel.classList.toggle("pointer-events-none", !isOpen);
-      panel.classList.toggle("translate-y-0", isOpen);
-      panel.classList.toggle("translate-y-3", !isOpen);
-      panel.classList.toggle("sm:translate-y-2", !isOpen);
-      panel.classList.toggle("opacity-100", isOpen);
-      panel.classList.toggle("opacity-0", !isOpen);
+    function scrollRailLinkIntoView(link) {
+      if (!railNav) return;
+      const navRect = railNav.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const pad = 8;
 
-      if (isOpen) {
-        window.requestAnimationFrame(() => updateActiveLink({ scroll: true }));
+      if (linkRect.top < navRect.top + pad) {
+        railNav.scrollTo({
+          top: railNav.scrollTop + linkRect.top - navRect.top - pad,
+          behavior: "auto",
+        });
+      } else if (linkRect.bottom > navRect.bottom - pad) {
+        railNav.scrollTo({
+          top: railNav.scrollTop + linkRect.bottom - navRect.bottom + pad,
+          behavior: "auto",
+        });
       }
     }
 
+    // 当前项左侧的短竖线，位置跟着目录高亮一起滑过去。
+    function updateMarker(activeLink) {
+      if (!railMarker) return;
+      if (!activeLink) {
+        railMarker.style.opacity = "0";
+        return;
+      }
+
+      const linkTop = activeLink.offsetTop;
+      const linkHeight = activeLink.offsetHeight;
+      const markerHeight = Math.min(20, linkHeight);
+      const markerTop = linkTop + (linkHeight - markerHeight) / 2;
+
+      railMarker.style.transform = `translateY(${markerTop}px)`;
+      railMarker.style.height = `${markerHeight}px`;
+      railMarker.style.opacity = "1";
+    }
+
     function updateActiveLink(options = {}) {
-      let nextActiveId = targets[0]?.id;
+      let nextActiveKey = targets[0]?.id ?? null;
       for (const target of targets) {
         if (target.getBoundingClientRect().top <= 120) {
-          nextActiveId = target.id;
+          nextActiveKey = target.id;
         } else {
           break;
         }
       }
 
-      let activeLink = null;
-      for (const link of links) {
-        const isActive = link.getAttribute("data-toc-link") === nextActiveId;
-        link.classList.toggle("bg-muted", isActive);
-        link.classList.toggle("toc-active", isActive);
-        link.classList.toggle("font-medium", isActive);
-        if (isActive) activeLink = link;
+      const changed = nextActiveKey !== activeKey;
+      activeKey = nextActiveKey;
+
+      let drawerActive = null;
+      let railActive = null;
+      for (const entry of linkEntries) {
+        const isActive =
+          entry.link.getAttribute("data-toc-link") === nextActiveKey;
+        entry.link.classList.toggle("toc-active", isActive);
+        if (isActive) {
+          entry.link.setAttribute("aria-current", "location");
+        } else {
+          entry.link.removeAttribute("aria-current");
+        }
+
+        if (entry.drawer) {
+          entry.link.classList.toggle("bg-muted", isActive);
+          entry.link.classList.toggle("font-medium", isActive);
+          if (isActive) drawerActive = entry.link;
+        } else if (isActive) {
+          railActive = entry.link;
+        }
       }
 
-      const shouldScroll =
-        activeLink &&
-        root.dataset.open === "true" &&
-        (options.scroll || nextActiveId !== activeId);
+      // 只展开当前小节下面的 h4，目录高度保持可控。
+      if (railItems.length > 0) {
+        const activeItem = railItems.find(item => item.key === nextActiveKey);
+        const branchKey = activeItem
+          ? activeItem.depth === 4
+            ? activeItem.parentKey
+            : activeItem.key
+          : null;
 
-      activeId = nextActiveId;
+        for (const item of railItems) {
+          if (item.depth !== 4 || !item.li) continue;
+          item.li.hidden = item.parentKey !== branchKey;
+        }
+      }
 
-      if (shouldScroll) {
-        scrollLinkIntoView(activeLink);
+      updateMarker(railActive);
+
+      // 分支切换会改变目录高度，等布局稳定后再滚动当前项。
+      if (railActive && changed) {
+        window.requestAnimationFrame(() => scrollRailLinkIntoView(railActive));
+      }
+
+      const shouldScrollDrawer =
+        drawerActive &&
+        drawer &&
+        drawer.root.dataset.open === "true" &&
+        (options.scrollDrawer || changed);
+
+      if (shouldScrollDrawer) {
+        scrollDrawerLinkIntoView(drawerActive);
       }
     }
 
-    toggle.addEventListener("click", event => {
-      event.stopPropagation();
-      setOpen(root.dataset.open !== "true");
-    });
-    close.addEventListener("click", event => {
-      event.stopPropagation();
-      setOpen(false);
-    });
-    links.forEach(link =>
-      link.addEventListener("click", event => {
-        event.stopPropagation();
-        setOpen(false);
-      })
+    if (drawer) {
+      const { toggle, close, links } = drawer;
+
+      toggle?.addEventListener(
+        "click",
+        event => {
+          event.stopPropagation();
+          setOpen(drawer.root.dataset.open !== "true");
+        },
+        { signal }
+      );
+      close?.addEventListener(
+        "click",
+        event => {
+          event.stopPropagation();
+          closeAndReturnFocus();
+        },
+        { signal }
+      );
+      links.forEach(link =>
+        link.addEventListener(
+          "click",
+          event => {
+            event.stopPropagation();
+            setOpen(false);
+          },
+          { signal }
+        )
+      );
+
+      document.addEventListener(
+        "click",
+        event => {
+          if (drawer.root.dataset.open !== "true") return;
+          if (
+            event.target instanceof Node &&
+            drawer.root.contains(event.target)
+          )
+            return;
+          setOpen(false);
+        },
+        { signal }
+      );
+      document.addEventListener(
+        "keydown",
+        event => {
+          if (event.key !== "Escape") return;
+          if (drawer.root.dataset.open !== "true") return;
+          closeAndReturnFocus();
+        },
+        { signal }
+      );
+    }
+
+    // 宽度变化时重算高亮和指示线（例如刚跨过 1280px 断点）。
+    let resizeTicking = false;
+    window.addEventListener(
+      "resize",
+      () => {
+        if (resizeTicking) return;
+        resizeTicking = true;
+        window.requestAnimationFrame(() => {
+          if (drawer && window.innerWidth >= 1280) setOpen(false);
+          updateActiveLink();
+          resizeTicking = false;
+        });
+      },
+      { signal }
     );
-    document.addEventListener("click", event => {
-      if (root.dataset.open !== "true") return;
-      if (event.target instanceof Node && root.contains(event.target)) return;
-      setOpen(false);
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") setOpen(false);
-    });
 
     let ticking = false;
-    document.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateActiveLink();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveLink();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      },
+      { passive: true, signal }
+    );
 
-    updateActiveLink();
-  }
+    function destroy() {
+      controller.abort();
+    }
 
-  initTableOfContents();
+    window.__tocController = { destroy, update: updateActiveLink };
+
+    if (!window.__tocCleanupBound) {
+      window.__tocCleanupBound = true;
+      document.addEventListener("astro:before-swap", () => {
+        window.__tocController?.destroy();
+        window.__tocController = null;
+      });
+    }
+
+    updateActiveLink({ scrollDrawer: true });
+
+    // 首次定位完成后再启用过渡，避免刷新时指示线从顶部滑下来。
+    if (railMarker) {
+      window.requestAnimationFrame(() => {
+        railMarker.dataset.ready = "true";
+      });
+    }
+  })();
 </script>
 
 <style>
   .toc-active {
     color: var(--foreground);
+  }
+
+  [data-toc-rail] .toc-active {
+    font-weight: 500;
+  }
+
+  .toc-rail-nav {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent)
+      transparent;
+    overscroll-behavior: contain;
+  }
+
+  [data-toc-rail-marker] {
+    position: absolute;
+    top: 0;
+    left: -1px;
+    width: 2px;
+    height: 0;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--foreground) 60%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-toc-rail-marker][data-ready="true"] {
+    transition:
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease;
+  }
+
+  [data-toc-rail] a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* h2 之间多留一点呼吸位，长目录更好扫读。 */
+  [data-toc-rail] li[data-depth="2"]:not(:first-child) {
+    margin-top: 0.4rem;
   }
 </style>
