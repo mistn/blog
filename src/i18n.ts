@@ -76,6 +76,7 @@ export const ui = {
       backToTop: "回到顶部",
       editPage: "编辑页面",
       comments: "评论",
+      guestbook: "留言",
       previousPost: "上一篇",
       nextPost: "下一篇",
       copy: "复制",
