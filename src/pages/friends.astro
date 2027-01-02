@@ -26,6 +26,11 @@ const applicationFields = [
 const applicationText = applicationFields
   .map(field => `${field.label}: ${field.value}`)
   .join("\n");
+const applicationBlock = [
+  "```yaml",
+  ...applicationFields.map(field => `${field.label}:`),
+  "```",
+].join("\n");
 ---
 
 <Layout
@@ -115,7 +120,7 @@ const applicationText = applicationFields
           <div class="friend-howto">
             <p class="friend-howto-title">申请方式</p>
             <p>
-              页面底部评论区按格式留言，或发邮件到{" "}
+              点下方「填入评论框」自动带入模板，或发邮件到{" "}
               <a
                 href="mailto:miu@miuarc.com"
                 class="text-foreground/70 underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/40"
@@ -127,8 +132,22 @@ const applicationText = applicationFields
           </div>
 
           <div class="friend-application">
-            <p class="friend-application-title">申请模板</p>
+            <div class="friend-application-head">
+              <p class="friend-application-title">申请模板</p>
+              <button
+                type="button"
+                class="friend-template-btn"
+                data-fill-friend-template
+              >
+                填入评论框
+              </button>
+            </div>
             <Code code={applicationText} lang="yaml" />
+            <script
+              type="application/json"
+              id="friend-application-block"
+              set:html={JSON.stringify(applicationBlock)}
+            />
           </div>
         </section>
       </div>
@@ -141,6 +160,69 @@ const applicationText = applicationFields
       </div>
     </section>
   </main>
+
+  <script is:inline>
+    (() => {
+      const html = document.documentElement;
+      if (html.dataset.friendTemplateBound) return;
+      html.dataset.friendTemplateBound = "true";
+
+      const LABEL = "填入评论框";
+      let resetTimer;
+
+      function flash(button, text) {
+        window.clearTimeout(resetTimer);
+        button.textContent = text;
+        resetTimer = window.setTimeout(() => {
+          button.textContent = LABEL;
+        }, 2400);
+      }
+
+      function readBlock() {
+        const el = document.getElementById("friend-application-block");
+        try {
+          return el ? JSON.parse(el.textContent || '""') : "";
+        } catch {
+          return "";
+        }
+      }
+
+      document.addEventListener("click", async event => {
+        const button =
+          event.target instanceof Element
+            ? event.target.closest("[data-fill-friend-template]")
+            : null;
+        if (!button) return;
+
+        const block = readBlock();
+        if (!block) return;
+
+        const root = document.querySelector("[data-artalk-root]");
+        const textarea = root?.querySelector("textarea.atk-textarea");
+
+        if (!textarea) {
+          root?.scrollIntoView({ behavior: "smooth", block: "start" });
+          try {
+            await navigator.clipboard.writeText(block);
+            flash(button, "已复制，去评论框粘贴");
+          } catch {
+            flash(button, "评论区还没加载好");
+          }
+          return;
+        }
+
+        if (!textarea.value.includes(block)) {
+          const draft = textarea.value.trimEnd();
+          textarea.value = draft ? `${draft}\n\n${block}` : block;
+          textarea.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+
+        textarea.focus({ preventScroll: true });
+        root.scrollIntoView({ behavior: "smooth", block: "start" });
+        flash(button, "已填入");
+      });
+    })();
+  </script>
 </Layout>
 
 <style>
@@ -177,6 +259,39 @@ const applicationText = applicationFields
     position: relative;
   }
 
+  .friend-application-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .friend-template-btn {
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 0.28rem 0.85rem;
+    color: color-mix(in srgb, var(--foreground) 72%, transparent);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .friend-template-btn:hover {
+    color: var(--foreground);
+    border-color: color-mix(in srgb, var(--foreground) 28%, transparent);
+    background: color-mix(in srgb, var(--muted) 60%, transparent);
+  }
+
+  .friend-template-btn:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--foreground) 40%, transparent);
+    outline-offset: 2px;
+  }
+
   .friend-requirements {
     list-style: disc;
     padding-left: 1.25rem;
@@ -205,7 +320,7 @@ const applicationText = applicationFields
   }
 
   .friend-application-title {
-    margin: 0 0 0.5rem;
+    margin: 0;
     color: color-mix(in srgb, var(--foreground) 88%, transparent);
     font-size: 0.9rem;
     font-weight: 600;
